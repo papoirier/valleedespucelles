@@ -13,7 +13,7 @@
     "sold_out": "Épuisé",
     "email_signup": {
       "label": "E-mail",
-      "placeholder": "Adresse e-mail",
+      "placeholder": "Courriel",
       "success": "Merci de vous être abonné(e) !"
     },
     "technical_data": {

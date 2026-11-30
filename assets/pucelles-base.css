@@ -213,3 +213,22 @@ localization-form * {
 .page-wrapper > footer {
   margin-block-start: 2rem;
 }
+
+
+
+/* --- Formulaires (infolettre, contact) --- */
+
+:root {
+  /* Taille du texte dans les champs : 1 = texte courant, 0.9 = -10 % */
+  --pucelles-taille-champ: calc(var(--pucelles-taille-texte) * 1);
+}
+
+/* Horizon (base.css) force 16 px dans les champs jusqu'à 1200 px de large.
+   On garde ce minimum seulement sur mobile (anti-zoom Safari iOS). */
+@media screen and (min-width: 750px) {
+  input.paragraph.paragraph,
+  textarea.paragraph.paragraph,
+  select.paragraph.paragraph {
+    font-size: var(--pucelles-taille-champ);
+  }
+}
