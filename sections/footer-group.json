@@ -153,7 +153,7 @@
                 "custom_width": 100,
                 "heading": "Infolettre",
                 "heading_text_color": "",
-                "heading_preset": "paragraph",
+                "heading_preset": "h5",
                 "border_style": "underline",
                 "input_style": "custom",
                 "border_width": 1,
