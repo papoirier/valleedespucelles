@@ -209,3 +209,7 @@ localization-form * {
     display: none !important;
   }
 }
+/* Pied de page : espace au-dessus */
+.page-wrapper > footer {
+  margin-block-start: 2rem;
+}
