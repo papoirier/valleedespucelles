@@ -203,7 +203,7 @@
                 "stacking": true,
                 "text_color": "",
                 "show_pickup_availability": false,
-                "show_physical_stores": true,
+                "show_physical_stores": false,
                 "gift_card_form": true,
                 "recipient_button_style": "default",
                 "recipient_button_background": "{{ settings.color_palette.background }}",
@@ -385,7 +385,7 @@
                         "text_gAaHVU": {
                           "type": "text",
                           "settings": {
-                            "text": "<p>Millésime : {{ closest.product.metafields.technique.millesime.value }}</p><p>Cépage(s) :&nbsp;</p>{{ closest.product.metafields.technique.cepages | metafield_tag: field: 'nom' }}<p>Couleur : {{ closest.product.metafields.technique.couleur.value.nom.value }}</p><p>Taux d'alcool : {{ closest.product.metafields.technique.taux_alcool.value }}% alc/vol</p><p>Agriculture : {{ closest.product.metafields.custom.agriculture.value.nom.value }}</p><p>Lieu de récolte :&nbsp;</p>{{ closest.product.metafields.technique.lieu | metafield_tag: field: 'nom' }}<p>Parcelle(s) :&nbsp;</p>{{ closest.product.metafields.custom.parcelles | metafield_tag: field: 'nom' }}<p>Ingrédients :&nbsp;</p>{{ closest.product.metafields.custom.ingredients | metafield_tag: field: 'nom' }}<p>Intrants œnologiques :&nbsp;</p>{{ closest.product.metafields.technique.intrants | metafield_tag: field: 'nom' }}",
+                            "text": "<p>Format :&nbsp;{{ closest.product.metafields.custom.format | metafield_tag }}</p><p>Millésime : {{ closest.product.metafields.technique.millesime.value }}</p><p>Cépage(s) :</p>{{ closest.product.metafields.technique.cepages | metafield_tag: field: 'nom' }}<p>Couleur : {{ closest.product.metafields.technique.couleur.value.nom.value }}</p><p>Taux d'alcool : {{ closest.product.metafields.technique.taux_alcool.value }}% alc/vol</p><p>Agriculture : {{ closest.product.metafields.custom.agriculture.value.nom.value }}</p><p>Lieu de récolte :&nbsp;</p>{{ closest.product.metafields.technique.lieu | metafield_tag: field: 'nom' }}<p>Parcelle(s) :&nbsp;</p>{{ closest.product.metafields.custom.parcelles | metafield_tag: field: 'nom' }}<p>Ingrédients :&nbsp;</p>{{ closest.product.metafields.custom.ingredients | metafield_tag: field: 'nom' }}<p>Intrants œnologiques :&nbsp;</p>{{ closest.product.metafields.technique.intrants | metafield_tag: field: 'nom' }}",
                             "width": "100%",
                             "max_width": "normal",
                             "alignment": "left",
@@ -422,105 +422,6 @@
                 "text_fhD6kd",
                 "accordion_3qmkJJ"
               ]
-            },
-            "group_PDyKUL": {
-              "type": "group",
-              "name": "Technical data",
-              "disabled": true,
-              "settings": {
-                "content_direction": "column",
-                "vertical_on_mobile": true,
-                "horizontal_alignment": "flex-start",
-                "vertical_alignment": "center",
-                "align_baseline": false,
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "center",
-                "gap": 12,
-                "width": "fill",
-                "custom_width": 100,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "height": "fit",
-                "custom_height": 100,
-                "background_media": "none",
-                "background_color": "",
-                "video_position": "cover",
-                "background_image_position": "cover",
-                "toggle_overlay": false,
-                "overlay_color": "#00000026",
-                "overlay_style": "solid",
-                "gradient_direction": "to top",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 0,
-                "link": "",
-                "open_in_new_tab": false,
-                "placeholder": "",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {
-                "text_PhbKGf": {
-                  "type": "text",
-                  "name": "t:names.heading",
-                  "settings": {
-                    "text": "<h5>Données techniques</h5>",
-                    "width": "fit-content",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "type_preset": "rte",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "text_color": "",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
-                "text_f6dpHd": {
-                  "type": "text",
-                  "name": "t:names.text",
-                  "settings": {
-                    "text": "<p>Millésime : {{ closest.product.metafields.technique.millesime.value }}</p><p>Cépage(s) :&nbsp;</p>{{ closest.product.metafields.technique.cepages | metafield_tag: field: 'nom' }}<p>Couleur : {{ closest.product.metafields.technique.couleur.value.nom.value }}</p><p>Taux d'alcool : {{ closest.product.metafields.technique.taux_alcool.value }}% alc/vol</p><p>Agriculture : {{ closest.product.metafields.custom.agriculture.value.nom.value }}</p><p>Lieu de récolte :&nbsp;</p>{{ closest.product.metafields.technique.lieu | metafield_tag: field: 'nom' }}<p>Parcelle(s) :&nbsp;</p>{{ closest.product.metafields.custom.parcelles | metafield_tag: field: 'nom' }}<p>Ingrédients :&nbsp;</p>{{ closest.product.metafields.custom.ingredients | metafield_tag: field: 'nom' }}<p>Intrants œnologiques :&nbsp;</p>{{ closest.product.metafields.technique.intrants | metafield_tag: field: 'nom' }}",
-                    "width": "fit-content",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "type_preset": "rte",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "text_color": "",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "text_PhbKGf",
-                "text_f6dpHd"
-              ]
             }
           },
           "block_order": [
@@ -529,8 +430,7 @@
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",
             "text_aEtTtq",
-            "group_rCkaEa",
-            "group_PDyKUL"
+            "group_rCkaEa"
           ]
         }
       },
@@ -540,7 +440,7 @@
         "equal_columns": false,
         "limit_details_width": false,
         "gap": 48,
-        "enable_sticky_add_to_cart": true,
+        "enable_sticky_add_to_cart": false,
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 0,
         "padding-block-end": 0
