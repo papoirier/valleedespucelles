@@ -224,9 +224,9 @@ localization-form * {
   --pucelles-taille-champ: calc(var(--pucelles-taille-texte) * 0.85);
 }
 
-/* Titre « Infolettre » (preset H5, partout où le bloc est utilisé) */
+/* Titre « Infolettre » : même taille que les titres de menus (classe .paragraph) */
 .email-signup__heading.email-signup__heading {
-  font-size: var(--pucelles-taille-champ);
+  font-size: var(--pucelles-taille-texte);
 }
 
 /* Horizon (base.css) force 16 px dans les champs jusqu'à 1200 px de large.
