@@ -65,7 +65,7 @@
       "settings": {
         "section_width": "page-width",
         "gap": 20,
-        "background_color": "{{ settings.color_palette.foreground }}",
+        "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 36,
         "padding-block-end": 36
       }
