@@ -27,26 +27,33 @@ pickup-availability,
    {{ … | metafield_tag: field: 'nom' }} (fiches bouteille).
    Le libellé, la liste et ses éléments restent sur une ligne, séparés par des virgules. */
 
-p:has(+ ul.metafield-single_line_text_field-array),
-p:has(+ p + ul.metafield-single_line_text_field-array) {
-  display: inline !important;
-  margin-right: 0.25em !important;
-}
-
-/* Masque un <p> vide coincé entre le libellé et la liste */
-p:has(+ ul.metafield-single_line_text_field-array) + p:empty,
-p:has(+ ul.metafield-single_line_text_field-array) + p:has(br:only-child) {
-  display: none !important;
-}
-
-ul.metafield-single_line_text_field-array,
-ul.metafield-single_line_text_field-array li.metafield-single_line_text_field {
-  display: inline !important;
-  list-style: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-ul.metafield-single_line_text_field-array li.metafield-single_line_text_field:not(:last-child)::after {
-  content: ", ";
-}
+   /* Données techniques : étiquette + métachamp liste sur la même ligne */
+   .rte:has(> p + ul[class*="metafield-"]) {
+     display: block; /* annule le flex en colonne du rte-formatter */
+   }
+   .rte:has(> p + ul[class*="metafield-"]) > p {
+     margin-block: 1em; /* garde l'espacement d'origine entre les lignes */
+   }
+   .rte > p:has(+ ul[class*="metafield-"]) {
+     display: inline;
+     margin: 0 .25em 0 0;
+   }
+   .rte > p:has(+ ul[class*="metafield-"]) + ul {
+     display: inline;
+     margin: 0;
+     padding: 0;
+     list-style: none;
+   }
+   .rte > p:has(+ ul[class*="metafield-"]) + ul::after {
+     content: "";
+     display: block; /* retour à la ligne après la valeur */
+     margin-bottom: 1em;
+   }
+   .rte > p:has(+ ul[class*="metafield-"]) + ul li {
+     display: inline;
+     margin: 0;
+     padding: 0;
+   }
+   .rte > p:has(+ ul[class*="metafield-"]) + ul li:not(:last-child)::after {
+     content: ", ";
+   }

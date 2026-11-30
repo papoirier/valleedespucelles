@@ -209,18 +209,3 @@ localization-form * {
     display: none !important;
   }
 }
-/* Données techniques : étiquette + métachamp liste sur la même ligne */
-.rte p:has(+ [class*="metafield-"]) {
-  display: inline;
-}
-
-.rte [class*="metafield-"] {
-  display: inline;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.rte [class*="metafield-"] li:not(:last-child)::after {
-  content: ", ";
-}
