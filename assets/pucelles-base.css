@@ -217,17 +217,22 @@ localization-form * {
 
 
 /* --- Formulaires (infolettre, contact) --- */
-
 :root {
-  /* Taille du texte dans les champs et du titre de l'infolettre.
-     1 = texte courant (15,4 px), 0.85 ≈ 13 px */
-  --pucelles-taille-champ: calc(var(--pucelles-taille-texte) * 0.85);
+  /* Taille du titre et du champ de l'infolettre : 14 px, comme les titres
+     de menus du pied de page et le bouton « S'inscrire ». */
+  --pucelles-taille-champ: var(--font-paragraph--size);
+}
+
+/* Titre « Infolettre » : même taille que les titres de menus */
+.email-signup__heading.email-signup__heading {
+  font-size: var(--pucelles-taille-champ);
 }
 
 /* Titre « Infolettre » : même taille que les titres de menus (classe .paragraph) */
 .email-signup__heading.email-signup__heading {
   font-size: var(--pucelles-taille-texte);
 }
+
 
 /* Horizon (base.css) force 16 px dans les champs jusqu'à 1200 px de large.
    On garde ce minimum seulement sur mobile (anti-zoom Safari iOS). */

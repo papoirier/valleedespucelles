@@ -12,7 +12,7 @@
     "load_video": "Charger la vidéo : {{ description }}",
     "sold_out": "Épuisé",
     "email_signup": {
-      "label": "E-mail",
+      "label": "Courriel",
       "placeholder": "Courriel",
       "success": "Merci de vous être abonné(e) !"
     },
