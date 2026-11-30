@@ -219,8 +219,14 @@ localization-form * {
 /* --- Formulaires (infolettre, contact) --- */
 
 :root {
-  /* Taille du texte dans les champs : 1 = texte courant, 0.9 = -10 % */
-  --pucelles-taille-champ: calc(var(--pucelles-taille-texte) * 1);
+  /* Taille du texte dans les champs et du titre de l'infolettre.
+     1 = texte courant (15,4 px), 0.85 ≈ 13 px */
+  --pucelles-taille-champ: calc(var(--pucelles-taille-texte) * 0.85);
+}
+
+/* Titre « Infolettre » (preset H5, partout où le bloc est utilisé) */
+.email-signup__heading.email-signup__heading {
+  font-size: var(--pucelles-taille-champ);
 }
 
 /* Horizon (base.css) force 16 px dans les champs jusqu'à 1200 px de large.
