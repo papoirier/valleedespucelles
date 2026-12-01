@@ -204,11 +204,17 @@
           style="{% render 'menu-font-styles', settings: block_settings, menu_type: 'mega_menu' %}"
         >
           {% assign class = 'overflow-menu' | append: background_color_classes %}
+          {%- comment -%}
+            Vallée des pucelles : minimum-items = nombre total de liens.
+            Dès qu'un seul lien ne tient plus sur la ligne, l'en-tête passe
+            au menu hamburger au lieu d'afficher « plus. » (réglage Horizon : 2).
+          {%- endcomment -%}
+          {%- assign menu_minimum_items = block_settings.menu.links.size | at_least: 1 -%}
           {% render 'overflow-list',
             class: class,
             ref: 'overflowMenu',
             children: children,
-            minimum-items: 2,
+            minimum-items: menu_minimum_items,
             data-testid: 'header-menu-overflow-list',
             attributes: 'data-skip-node-update'
           %}
