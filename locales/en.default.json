@@ -188,6 +188,9 @@
       "success": "Comment posted"
     }
   },
+  "page_parent": {
+    "label": "Parent page"
+  },
   "home": {
     "contact_html": "Finally, here's how to <a href=\"{{ url }}\">reach us</a>.",
     "contact_short_html": "Here's how to <a href=\"{{ url }}\">reach us</a>.",

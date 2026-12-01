@@ -1,0 +1,14 @@
+{%- comment -%}
+  Lien de retour vers la page parente.
+  Source : metafield de page custom.page_parente (type « Référence de page »).
+  Rien n'est affiché si le champ est vide.
+  Rendu par sections/main-page.liquid et sections/main-page-accordion.liquid.
+{%- endcomment -%}
+{%- assign parent_page = page.metafields.custom.page_parente.value -%}
+{%- if parent_page != blank and parent_page.id != page.id -%}
+  <nav class="page-parent-link" aria-label="{{ 'page_parent.label' | t }}">
+    <a href="{{ parent_page.url }}">
+      <span aria-hidden="true">←</span>&nbsp;{{ parent_page.title }}
+    </a>
+  </nav>
+{%- endif -%}

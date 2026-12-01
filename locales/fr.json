@@ -406,6 +406,9 @@
       "success": "Commentaire publié"
     }
   },
+  "page_parent": {
+    "label": "Page parente"
+  },
   "home": {
     "contact_html": "Enfin, voici comment <a href=\"{{ url }}\">nous joindre</a>.",
     "contact_short_html": "Voici comment <a href=\"{{ url }}\">nous joindre</a>.",

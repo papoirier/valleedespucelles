@@ -40,6 +40,7 @@
       {% content_for 'blocks' %}
     {% endcapture %}
 
+    {% render 'page-parent-link' %}
     {{ rendered_blocks | replace: '<p>[learn_more]</p>', accordion_html | replace: '[learn_more]', accordion_html }}
   </div>
 </div>
