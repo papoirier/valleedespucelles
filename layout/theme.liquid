@@ -162,9 +162,12 @@
         {{ content_for_layout }}
       </main>
 
-      <footer>
-        {% sections 'footer-group' %}
-      </footer>
+      {%- comment -%} Pas de pied de page sur la page d'accueil. {%- endcomment -%}
+      {%- unless template.name == 'index' -%}
+        <footer>
+          {% sections 'footer-group' %}
+        </footer>
+      {%- endunless -%}
     </div>
 
     {% render 'cart-drawer', render_wrapper: true %}
