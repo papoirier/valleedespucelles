@@ -81,6 +81,8 @@ product-price .compare-at-price {
 
 /* En-tête écrit comme une phrase : « domaine de la vallée des pucelles. vins, à propos, nous joindre. »
    Menu en gras, même taille que le logo. « vins » (1er lien) toujours en rouge.
+   La page active n'est pas mise en évidence. Survol identique pour tous les liens :
+   rouge de survol (--pucelles-rouge-survol).
    (!important : Horizon impose la taille dans l'attribut style) */
 
 /* Point après le logo texte */
@@ -114,14 +116,12 @@ product-price .compare-at-price {
   padding-inline: 0;
 }
 
-.header-menu .menu-list__link:hover,
-.header-menu .menu-list__link--active,
-.header-menu .menu-list__link[aria-current='page'],
 .header-menu .menu-list__list-item:first-child .menu-list__link {
   color: var(--pucelles-rouge) !important;
 }
 
-.header-menu .menu-list__list-item:first-child .menu-list__link:hover {
+.header-menu .menu-list__link:hover,
+.header-menu .menu-list__link:focus-visible {
   color: var(--pucelles-rouge-survol) !important;
 }
 
@@ -193,8 +193,9 @@ localization-form * {
   transition: color 0.2s ease;
 }
 
-.header-menu__langue a:hover {
-  color: var(--pucelles-rouge);
+.header-menu__langue a:hover,
+.header-menu__langue a:focus-visible {
+  color: var(--pucelles-rouge-survol);
 }
 
 /* Le menu déroulant de langue devient inutile sur ordinateur (il reste dans le menu mobile) */
