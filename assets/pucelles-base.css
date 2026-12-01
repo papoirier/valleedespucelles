@@ -81,13 +81,33 @@ product-price .compare-at-price {
 
 /* En-tête écrit comme une phrase : « domaine de la vallée des pucelles. vins, à propos, nous joindre. »
    Menu en gras, même taille que le logo. « vins » (1er lien) toujours en rouge.
-   La page active n'est pas mise en évidence. Survol identique pour tous les liens :
-   rouge de survol (--pucelles-rouge-survol).
+   La page active n'est pas mise en évidence.
+   Survol : « vins » passe au rouge de survol ; les liens noirs (logo, à propos,
+   nous joindre, english) passent à 70 % d'opacité. La couleur est atténuée
+   avec color-mix plutôt qu'avec opacity, pour que la ponctuation (le point
+   après le logo, les virgules) reste noire.
    (!important : Horizon impose la taille dans l'attribut style) */
 
 /* Point après le logo texte */
 .header-logo::after {
   content: '.';
+  color: var(--pucelles-encre);
+}
+
+/* Liens noirs de l'en-tête : couleur et transition communes */
+.header-logo,
+.header-menu__langue a {
+  color: var(--pucelles-encre);
+  transition: color 0.2s ease;
+}
+
+.header-logo:hover,
+.header-logo:focus-visible,
+.header-menu .menu-list__link:hover,
+.header-menu .menu-list__link:focus-visible,
+.header-menu__langue a:hover,
+.header-menu__langue a:focus-visible {
+  color: color-mix(in srgb, var(--pucelles-encre) 70%, transparent) !important;
 }
 
 /* Un simple espace entre le logo et le menu (Horizon met un grand écart) */
@@ -120,8 +140,8 @@ product-price .compare-at-price {
   color: var(--pucelles-rouge) !important;
 }
 
-.header-menu .menu-list__link:hover,
-.header-menu .menu-list__link:focus-visible {
+.header-menu .menu-list__list-item:first-child .menu-list__link:hover,
+.header-menu .menu-list__list-item:first-child .menu-list__link:focus-visible {
   color: var(--pucelles-rouge-survol) !important;
 }
 
@@ -188,14 +208,7 @@ localization-form * {
 }
 
 .header-menu__langue a {
-  color: var(--pucelles-encre);
   text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.header-menu__langue a:hover,
-.header-menu__langue a:focus-visible {
-  color: var(--pucelles-rouge-survol);
 }
 
 /* Le menu déroulant de langue devient inutile sur ordinateur (il reste dans le menu mobile) */
