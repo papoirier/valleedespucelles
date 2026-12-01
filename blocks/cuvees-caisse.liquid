@@ -23,6 +23,16 @@
   if is_single and block.settings.heading_single != blank
     assign heading = block.settings.heading_single
   endif
+
+  assign link_label = block.settings.link_label
+  if is_single and block.settings.link_label_single != blank
+    assign link_label = block.settings.link_label_single
+  endif
+
+  assign show_degustation = true
+  if is_single and block.settings.single_hide_degustation
+    assign show_degustation = false
+  endif
 %}
 
 {% if cuvees != blank %}
@@ -98,7 +108,7 @@
               <p><span class="cuvees-caisse__label">Intrants œnologiques :</span> {{ t.intrants | metafield_text: field: 'nom' }}</p>
             {% endif %}
 
-            {% if c.degustation != blank %}
+            {% if show_degustation and c.degustation != blank %}
               <div class="cuvees-caisse__degustation">
                 <p class="cuvees-caisse__label">Notes de dégustation :</p>
                 {% if c.degustation.type == 'rich_text_field' %}
@@ -111,7 +121,7 @@
 
             {% if block.settings.show_link %}
               <p class="cuvees-caisse__lien">
-                <a href="{{ cuvee.url }}">{{ block.settings.link_label }}</a>
+                <a href="{{ cuvee.url }}">{{ link_label }}</a>
               </p>
             {% endif %}
           </div>
@@ -244,6 +254,22 @@
       "id": "link_label",
       "label": "Texte du lien",
       "default": "Voir la fiche complète"
+    },
+    {
+      "type": "header",
+      "content": "Caisse d'une seule cuvée"
+    },
+    {
+      "type": "checkbox",
+      "id": "single_hide_degustation",
+      "label": "Masquer les notes de dégustation",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "link_label_single",
+      "label": "Texte du lien",
+      "default": "Voir la fiche produit"
     }
   ],
   "presets": [
