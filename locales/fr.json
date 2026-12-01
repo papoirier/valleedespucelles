@@ -407,8 +407,8 @@
     }
   },
   "home": {
-    "contact_html": "Enfin, inscrivez-vous à notre <a href=\"#newsletter-modal\">infolettre</a> ou <a href=\"{{ url }}\">écrivez-nous</a>.",
-    "contact_short_html": "Inscrivez-vous à notre <a href=\"#newsletter-modal\">infolettre</a> ou <a href=\"{{ url }}\">écrivez-nous</a>.",
+    "contact_html": "Enfin, voici comment <a href=\"{{ url }}\">nous joindre</a>.",
+    "contact_short_html": "Voici comment <a href=\"{{ url }}\">nous joindre</a>.",
     "cart_html": {
       "one": "Enfin, votre <a href=\"{{ url }}\">panier</a> contient 1 article.",
       "other": "Enfin, votre <a href=\"{{ url }}\">panier</a> contient {{ count }} articles."
