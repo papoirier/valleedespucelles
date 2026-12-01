@@ -5,14 +5,36 @@
   Source : métachamp produit « custom.cuvees » (Liste de références de produits)
   rempli sur le produit de la caisse. Les données de chaque cuvée sont lues
   directement dans ses propres métachamps : rien à ressaisir.
+
+  Caisse d'une seule cuvée : le titre singulier (heading_single) remplace le
+  titre pluriel et, si la caisse n'a pas de description, celle de la cuvée
+  est affichée au-dessus du titre (cuvee.description, sans métachamp).
 {%- enddoc -%}
 
-{% assign cuvees = closest.product.metafields.custom.cuvees.value %}
+{% liquid
+  assign caisse = closest.product
+  assign cuvees = caisse.metafields.custom.cuvees.value
+  assign is_single = false
+  if cuvees.size == 1
+    assign is_single = true
+  endif
+
+  assign heading = block.settings.heading
+  if is_single and block.settings.heading_single != blank
+    assign heading = block.settings.heading_single
+  endif
+%}
 
 {% if cuvees != blank %}
   <div class="cuvees-caisse__wrapper" {{ block.shopify_attributes }}>
-  {% if block.settings.heading != blank %}
-    <p class="cuvees-caisse__titre {{ block.settings.heading_preset }}">{{ block.settings.heading }}</p>
+  {% if is_single and block.settings.single_description and caisse.description == blank %}
+    {% assign cuvee_unique = cuvees | first %}
+    {% if cuvee_unique.description != blank %}
+      <div class="cuvees-caisse__description rte">{{ cuvee_unique.description }}</div>
+    {% endif %}
+  {% endif %}
+  {% if heading != blank %}
+    <p class="cuvees-caisse__titre {{ block.settings.heading_preset }}">{{ heading }}</p>
   {% endif %}
   <div
     class="accordion accordion--caret accordion--dividers cuvees-caisse"
@@ -122,6 +144,14 @@
     margin: 0 0 0.75rem;
   }
 
+  .cuvees-caisse__description {
+    margin-block-end: 1.75rem;
+  }
+
+  .cuvees-caisse__description > :last-child {
+    margin-block-end: 0;
+  }
+
   .cuvees-caisse__fiche p {
     display: block;
     margin: 0 0 0.35em;
@@ -158,6 +188,19 @@
       "id": "heading",
       "label": "Titre",
       "default": "Fiches techniques des cuvées"
+    },
+    {
+      "type": "text",
+      "id": "heading_single",
+      "label": "Titre (caisse d'une seule cuvée)",
+      "default": "Fiche technique"
+    },
+    {
+      "type": "checkbox",
+      "id": "single_description",
+      "label": "Caisse d'une seule cuvée : afficher la description de la cuvée",
+      "info": "Seulement si la caisse n'a pas sa propre description.",
+      "default": true
     },
     {
       "type": "select",
