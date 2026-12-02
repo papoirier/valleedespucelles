@@ -269,7 +269,7 @@ localization-form * {
   color: var(--pucelles-encre);
   text-decoration: none;
   line-height: 1;
-  vertical-align: -0.15em;
+  vertical-align: calc(-0.15em - 2.5px);
   transition: color 0.2s ease;
 }
 
