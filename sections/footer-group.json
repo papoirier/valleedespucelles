@@ -18,7 +18,7 @@
           "type": "menu",
           "name": "t:names.menu",
           "settings": {
-            "menu": "footer-about",
+            "menu": "footer",
             "heading": "Le domaine",
             "menu_spacing": 12,
             "show_as_accordion": false,
@@ -38,6 +38,7 @@
         "menu_ddDFxD": {
           "type": "menu",
           "name": "t:names.menu",
+          "disabled": true,
           "settings": {
             "menu": "footer-policies",
             "heading": "Politiques",
@@ -276,9 +277,9 @@
         "section_width": "page-width",
         "gap": 24,
         "background_color": "{{ settings.color_palette.color4 }}",
-        "divider_thickness": 1,
+        "divider_thickness": 0,
         "divider_color": "",
-        "padding-block-start": 20,
+        "padding-block-start": 0,
         "padding-block-end": 20
       }
     }
