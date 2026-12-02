@@ -260,3 +260,30 @@ localization-form * {
   position: relative;
   top: -1px;
 }
+
+
+/* --- Logos des réseaux sociaux dans le texte ([INSTAGRAM], [FACEBOOK]) --- */
+
+.lien-social {
+  display: inline-block;
+  color: var(--pucelles-encre);
+  text-decoration: none;
+  line-height: 1;
+  vertical-align: -0.15em;
+  transition: color 0.2s ease;
+}
+
+.lien-social + .lien-social {
+  margin-inline-start: 0.35em;
+}
+
+.lien-social svg {
+  display: block;
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.lien-social:hover,
+.lien-social:focus-visible {
+  color: var(--pucelles-rouge-survol);
+}
