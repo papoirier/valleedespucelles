@@ -10,6 +10,7 @@
  * Réseaux sociaux (logo cliquable, ouvert dans un nouvel onglet) :
  *   [INSTAGRAM]  → logo Instagram
  *   [FACEBOOK]   → logo Facebook
+ *   [COURRIEL]   → icône d'enveloppe, lien vers info@ (adresse cachée aux robots)
  *
  * Seuls les nœuds de texte sont modifiés : le reste de la page (composants
  * Horizon, écouteurs d'événements) n'est pas reconstruit.
@@ -37,8 +38,15 @@ document.addEventListener('DOMContentLoaded', () => {
     },
   };
 
-  const tokenTest = /\[(EMAIL|COMMANDES|INSTAGRAM|FACEBOOK)\]/;
-  const tokenSplit = /(\[(?:EMAIL|COMMANDES|INSTAGRAM|FACEBOOK)\])/;
+  socials.COURRIEL = {
+    label: 'Courriel',
+    url: `mailto:${users.EMAIL}@${domain}`,
+    path: 'M2.75 4.75h14.5v10.5H2.75z M3 5.25 10 11l7-5.75',
+    stroke: true,
+  };
+
+  const tokenTest = /\[(EMAIL|COMMANDES|INSTAGRAM|FACEBOOK|COURRIEL)\]/;
+  const tokenSplit = /(\[(?:EMAIL|COMMANDES|INSTAGRAM|FACEBOOK|COURRIEL)\])/;
   const svgNS = 'http://www.w3.org/2000/svg';
 
   // Repérer d'abord les nœuds de texte qui contiennent un jeton.
@@ -55,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const fragment = document.createDocumentFragment();
 
     node.nodeValue.split(tokenSplit).forEach((part) => {
-      const match = part.match(/^\[(EMAIL|COMMANDES|INSTAGRAM|FACEBOOK)\]$/);
+      const match = part.match(/^\[(EMAIL|COMMANDES|INSTAGRAM|FACEBOOK|COURRIEL)\]$/);
       if (!match) {
         if (part) fragment.appendChild(document.createTextNode(part));
         return;
@@ -64,8 +72,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (social) {
         const link = document.createElement('a');
         link.href = social.url;
-        link.target = '_blank';
-        link.rel = 'noopener';
+        if (!social.stroke) {
+          link.target = '_blank';
+          link.rel = 'noopener';
+        }
         link.className = 'lien-social';
         link.setAttribute('aria-label', social.label);
         const svg = document.createElementNS(svgNS, 'svg');
@@ -74,8 +84,15 @@ document.addEventListener('DOMContentLoaded', () => {
         svg.setAttribute('focusable', 'false');
         const path = document.createElementNS(svgNS, 'path');
         path.setAttribute('d', social.path);
-        path.setAttribute('fill', 'currentColor');
-        path.setAttribute('fill-rule', 'evenodd');
+        if (social.stroke) {
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke', 'currentColor');
+          path.setAttribute('stroke-width', '1.5');
+          path.setAttribute('stroke-linejoin', 'round');
+        } else {
+          path.setAttribute('fill', 'currentColor');
+          path.setAttribute('fill-rule', 'evenodd');
+        }
         svg.appendChild(path);
         link.appendChild(svg);
         fragment.appendChild(link);
