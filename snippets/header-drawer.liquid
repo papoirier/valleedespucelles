@@ -103,6 +103,22 @@
           class="menu-drawer__menu has-submenu"
           role="list"
         >
+          {%- comment -%} Vallée des pucelles : lien « accueil » en tête du menu mobile {%- endcomment -%}
+          <li
+            style="--menu-drawer-animation-index: 0;"
+            class="menu-drawer__list-item--flat menu-drawer__accueil"
+          >
+            <a
+              id="HeaderDrawer-accueil"
+              href="{{ routes.root_url }}"
+              class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element"
+              {% if template.name == 'index' %}
+                aria-current="page"
+              {% endif %}
+            >
+              <span class="menu-drawer__menu-item-text wrap-text">{{ 'menu_mobile.accueil' | t }}</span>
+            </a>
+          </li>
           {%- comment -%}
             Handle menus with fewer than 3 levels of links
           {%- endcomment -%}

@@ -433,5 +433,8 @@
     "intrants": "Intrants œnologiques :",
     "vinification": "Vinification :",
     "degustation": "Notes de dégustation :"
+  },
+  "menu_mobile": {
+    "accueil": "accueil"
   }
 }

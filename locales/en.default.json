@@ -447,5 +447,8 @@
     "intrants": "Winemaking additives:",
     "vinification": "Winemaking:",
     "degustation": "Tasting notes:"
+  },
+  "menu_mobile": {
+    "accueil": "home"
   }
 }
