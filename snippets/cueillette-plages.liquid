@@ -4,9 +4,11 @@
   Ne garde que les plages dont l'heure de fin n'est pas passée, triées par date
   de début. Les plages passées disparaissent d'elles-mêmes.
 
-  Le champ « lieu » doit être identique au nom de l'emplacement Shopify
-  (Settings → Locations) : le courriel « Ready for pickup » s'en sert pour
-  retrouver la plage du lieu choisi par le client.
+  Le courriel « Ready for pickup » retrouve la plage du lieu choisi par le
+  client en comparant le nom de l'emplacement Shopify (Settings → Locations)
+  au champ « emplacement » de la plage, ou, s'il est vide, au champ « lieu ».
+  « emplacement » permet de mettre la date dans le nom de l'emplacement (seul
+  moyen de l'afficher au paiement) tout en gardant un « lieu » court à l'écran.
 
   @param {string} mode - 'bloc' : une <li> par plage à venir.
     'attributs' : copie les plages à venir dans l'attribut de panier
@@ -91,7 +93,8 @@
 
     {%- if mode == 'attributs' -%}
       {%- comment -%} Les séparateurs | et ; sont retirés des valeurs. {%- endcomment -%}
-      {{- lieu | replace: '|', '/' | replace: ';', ',' -}}|{{- texte | replace: ';', ',' -}}|{{- agenda -}}
+      {%- assign cle_emplacement = plage.emplacement.value | default: lieu | strip -%}
+      {{- cle_emplacement | replace: '|', '/' | replace: ';', ',' -}}|{{- texte | replace: ';', ',' -}}|{{- agenda -}}
       {%- unless forloop.last -%};{%- endunless -%}
     {%- else -%}
       {%- liquid
