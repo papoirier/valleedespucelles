@@ -101,33 +101,61 @@
 
           <div class="details-content cuvees-caisse__fiche">
             {% comment %}
-              Une ligne par champ. metafield_text sort du texte brut (valeurs
-              séparées par des virgules pour les listes), ce qui évite les
-              <ul> de metafield_tag et les règles d'alignement inline du thème.
+              Une ligne par champ, chacune activable dans l'éditeur de thème.
+              metafield_text sort du texte brut (valeurs séparées par des
+              virgules pour les listes de références, champ « nom »).
+              Les champs en texte enrichi (vinification, dégustation) gardent
+              leurs paragraphes.
             {% endcomment %}
-            {% if t.millesime != blank %}
+            {% if block.settings.champ_millesime and t.millesime != blank %}
               <p><span class="cuvees-caisse__label">Millésime :</span> {{ t.millesime.value }}</p>
             {% endif %}
-            {% if t.cepages != blank %}
+            {% if block.settings.champ_cepages and t.cepages != blank %}
               <p><span class="cuvees-caisse__label">Cépage(s) :</span> {{ t.cepages | metafield_text: field: 'nom' }}</p>
             {% endif %}
-            {% if t.couleur != blank %}
+            {% if block.settings.champ_couleur and t.couleur != blank %}
               <p><span class="cuvees-caisse__label">Couleur :</span> {{ t.couleur | metafield_text: field: 'nom' }}</p>
             {% endif %}
-            {% if t.taux_alcool != blank %}
+            {% if block.settings.champ_taux_alcool and t.taux_alcool != blank %}
               <p><span class="cuvees-caisse__label">Taux d'alcool :</span> {{ t.taux_alcool.value }}&nbsp;% alc./vol.</p>
             {% endif %}
-            {% if c.agriculture != blank %}
+            {% if block.settings.champ_agriculture and c.agriculture != blank %}
               <p><span class="cuvees-caisse__label">Agriculture :</span> {{ c.agriculture | metafield_text: field: 'nom' }}</p>
             {% endif %}
-            {% if c.ingredients != blank %}
+            {% if block.settings.champ_lieu and t.lieu != blank %}
+              <p><span class="cuvees-caisse__label">Lieu de récolte :</span> {{ t.lieu | metafield_text: field: 'nom' }}</p>
+            {% endif %}
+            {% if block.settings.champ_parcelles and t.parcelles != blank %}
+              <p><span class="cuvees-caisse__label">Parcelle(s) :</span> {{ t.parcelles | metafield_text: field: 'nom' }}</p>
+            {% endif %}
+            {% if block.settings.champ_densite and t.densite_plantation != blank %}
+              <p><span class="cuvees-caisse__label">Densité de plantation :</span> {{ t.densite_plantation.value }}{% if block.settings.densite_unite != blank %}&nbsp;{{ block.settings.densite_unite }}{% endif %}</p>
+            {% endif %}
+            {% if block.settings.champ_taille and t.taille != blank %}
+              <p><span class="cuvees-caisse__label">Taille :</span> {{ t.taille | metafield_text: field: 'nom' }}</p>
+            {% endif %}
+            {% if block.settings.champ_elevage and t.elevage != blank %}
+              <p><span class="cuvees-caisse__label">Élevage :</span> {{ t.elevage | metafield_text: field: 'nom' }}</p>
+            {% endif %}
+            {% if block.settings.champ_ingredients and c.ingredients != blank %}
               <p><span class="cuvees-caisse__label">Ingrédients :</span> {{ c.ingredients | metafield_text: field: 'nom' }}</p>
             {% endif %}
-            {% if t.intrants != blank %}
+            {% if block.settings.champ_intrants and t.intrants != blank %}
               <p><span class="cuvees-caisse__label">Intrants œnologiques :</span> {{ t.intrants | metafield_text: field: 'nom' }}</p>
             {% endif %}
 
-            {% if show_degustation and c.degustation != blank %}
+            {% if block.settings.champ_vinification and t.vinification != blank %}
+              <div class="cuvees-caisse__degustation">
+                <p class="cuvees-caisse__label">Vinification :</p>
+                {% if t.vinification.type == 'rich_text_field' %}
+                  <div class="rte">{{ t.vinification | metafield_tag }}</div>
+                {% else %}
+                  <p>{{ t.vinification.value | escape | newline_to_br }}</p>
+                {% endif %}
+              </div>
+            {% endif %}
+
+            {% if block.settings.champ_degustation and show_degustation and c.degustation != blank %}
               <div class="cuvees-caisse__degustation">
                 <p class="cuvees-caisse__label">Notes de dégustation :</p>
                 {% if c.degustation.type == 'rich_text_field' %}
@@ -273,6 +301,101 @@
       "id": "link_label",
       "label": "Texte du lien",
       "default": "Voir la fiche complète"
+    },
+    {
+      "type": "header",
+      "content": "Champs affichés"
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_millesime",
+      "label": "Millésime",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_cepages",
+      "label": "Cépage(s)",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_couleur",
+      "label": "Couleur",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_taux_alcool",
+      "label": "Taux d'alcool",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_agriculture",
+      "label": "Agriculture",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_lieu",
+      "label": "Lieu de récolte",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_parcelles",
+      "label": "Parcelle(s)",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_densite",
+      "label": "Densité de plantation",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "densite_unite",
+      "label": "Unité de la densité",
+      "default": "pieds/ha",
+      "visible_if": "{{ block.settings.champ_densite }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_taille",
+      "label": "Taille",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_elevage",
+      "label": "Élevage",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_ingredients",
+      "label": "Ingrédients",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_intrants",
+      "label": "Intrants œnologiques",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_vinification",
+      "label": "Vinification",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_degustation",
+      "label": "Notes de dégustation",
+      "default": true
     },
     {
       "type": "header",
