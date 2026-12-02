@@ -31,6 +31,7 @@
     data-cueillette
     style="
       --cueillette-bordure: {{ block.settings.bordure }}px;
+      --cueillette-cadre: {% if block.settings.cadre %}{{ block.settings.bordure }}px{% else %}0px{% endif %};
       --cueillette-couleur-bordure: {{ block.settings.couleur_bordure | default: 'currentColor' }};
       --cueillette-fond: {{ block.settings.couleur_fond | default: 'transparent' }};
       --cueillette-rayon: {{ block.settings.rayon }}px;
@@ -81,12 +82,9 @@
     width: 100%;
     margin-block-start: var(--cueillette-marge-haut, 0);
     padding: var(--cueillette-padding, 20px);
-    border: var(--cueillette-bordure, 1px) solid var(--cueillette-couleur-bordure, currentColor);
+    border: var(--cueillette-cadre, 1px) solid var(--cueillette-couleur-bordure, currentColor);
     border-radius: var(--cueillette-rayon, 0);
     background: var(--cueillette-fond, transparent);
-    display: flex;
-    flex-direction: column;
-    gap: var(--cueillette-espace, 12px);
   }
 
   .cueillette p,
@@ -94,30 +92,48 @@
     margin: 0;
   }
 
-  .cueillette__texte > :last-child,
-  .cueillette__mention > :last-child {
-    margin-block-end: 0;
+  .cueillette__titre {
+    margin-block-end: var(--cueillette-espace, 12px) !important;
+  }
+
+  /* Même taille pour tout le contenu, sauf le titre. */
+  .cueillette .cueillette__texte,
+  .cueillette .cueillette__texte *,
+  .cueillette .cueillette__plages,
+  .cueillette .cueillette__plages *,
+  .cueillette .cueillette__mention,
+  .cueillette .cueillette__mention * {
+    font-size: var(--font-paragraph--size);
+    line-height: var(--font-paragraph--line-height);
+  }
+
+  .cueillette__texte {
+    margin-block-end: var(--cueillette-espace, 12px);
   }
 
   .cueillette__plages {
     list-style: none;
     padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--cueillette-espace, 12px);
   }
 
   .cueillette__plage[hidden] {
     display: none;
   }
 
-  .cueillette__plage:not([hidden]) ~ .cueillette__plage:not([hidden]) {
+  .cueillette .cueillette__lieu {
+    font-weight: var(--font-weight-bold, 600);
+  }
+
+  /* Filet entre les lieux, et avant la mention. */
+  .cueillette__plage:not([hidden]) ~ .cueillette__plage:not([hidden]),
+  .cueillette__mention {
+    margin-block-start: var(--cueillette-espace, 12px);
     padding-block-start: var(--cueillette-espace, 12px);
     border-block-start: var(--cueillette-bordure, 1px) solid var(--cueillette-couleur-bordure, currentColor);
   }
 
-  .cueillette__lieu {
-    font-weight: var(--font-weight-bold, 600);
+  .cueillette__mention > :last-child {
+    margin-block-end: 0;
   }
 {% endstylesheet %}
 
@@ -190,13 +206,13 @@
       "type": "text",
       "id": "rdv_seul",
       "label": "Texte si ce lieu n'a aucune plage à venir",
-      "default": "sur rendez-vous ([EMAIL])"
+      "default": "Sur rendez-vous ([EMAIL])"
     },
     {
       "type": "richtext",
       "id": "mention",
       "label": "Mention",
-      "default": "<p>Choisissez le lieu de ramassage au paiement. Une pièce d'identité pourrait vous être demandée.</p>"
+      "default": "<p>Choisissez le lieu de ramassage au paiement.<br>Une pièce d'identité pourrait vous être demandée.</p>"
     },
     {
       "type": "header",
@@ -240,9 +256,16 @@
       "content": "Encadré"
     },
     {
+      "type": "checkbox",
+      "id": "cadre",
+      "label": "Bordure autour de l'encadré",
+      "info": "Décoché : seuls les filets entre les lieux restent.",
+      "default": true
+    },
+    {
       "type": "range",
       "id": "bordure",
-      "label": "Épaisseur de la bordure",
+      "label": "Épaisseur des bordures et filets",
       "min": 0,
       "max": 4,
       "step": 1,

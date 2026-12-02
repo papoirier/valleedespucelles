@@ -72,18 +72,10 @@
         if j == '1'
           assign j = '1er'
         endif
-        assign h1 = debut | date: '%-H' | append: ' h'
-        assign mn = debut | date: '%M'
-        if mn != '00'
-          assign h1 = h1 | append: ' ' | append: mn
-        endif
-        assign h2 = fin | date: '%-H' | append: ' h'
-        assign mn = fin | date: '%M'
-        if mn != '00'
-          assign h2 = h2 | append: ' ' | append: mn
-        endif
-        assign jour = jours[wd] | append: ' ' | append: j | append: ' ' | append: mois[m]
-        assign heures = 'de ' | append: h1 | append: ' à ' | append: h2
+        assign h1 = debut | date: '%H:%M'
+        assign h2 = fin | date: '%H:%M'
+        assign jour = jours[wd] | capitalize | append: ' ' | append: j | append: ' ' | append: mois[m]
+        assign heures = 'de ' | append: h1 | append: '-' | append: h2
       else
         assign jour = debut | date: '%A, %B %-d'
         assign heures = debut | date: '%-I:%M %p' | append: ' to '
@@ -113,9 +105,11 @@
         endif
       -%}
       <li class="cueillette__plage" data-fin="{{ fin_s }}">
+        {%- if lieu != blank -%}
+          <p class="cueillette__lieu">{{ lieu }}</p>
+        {%- endif -%}
         <p class="cueillette__quand">
-          {%- if lieu != blank -%}<span class="cueillette__lieu">{{ lieu }}</span> : {% endif -%}
-          <span class="cueillette__jour">{{ jour }}</span>, <span class="cueillette__heures">{{ heures }}</span>
+          {{- jour }}, {{ heures -}}
           {%- if ajout_rdv %} <span class="cueillette__rdv">{{ rdv_texte }}</span>{%- endif -%}
         </p>
         {%- if afficher_adresse and plage.adresse != blank -%}
@@ -129,9 +123,8 @@
   {%- endfor -%}
   {%- if mode != 'attributs' and rdv_lieu != blank and rdv_total == 0 and rdv_seul != blank -%}
     <li class="cueillette__plage cueillette__plage--rdv">
-      <p class="cueillette__quand">
-        <span class="cueillette__lieu">{{ rdv_lieu }}</span> : <span class="cueillette__rdv">{{ rdv_seul }}</span>
-      </p>
+      <p class="cueillette__lieu">{{ rdv_lieu }}</p>
+      <p class="cueillette__quand"><span class="cueillette__rdv">{{ rdv_seul }}</span></p>
     </li>
   {%- endif -%}
 {%- endcapture -%}
