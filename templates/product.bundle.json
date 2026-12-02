@@ -290,11 +290,15 @@
               "name": "Cuvées de la caisse",
               "settings": {
                 "heading": "Fiches techniques des cuvées",
+                "heading_single": "Fiche technique",
+                "single_description": true,
                 "heading_preset": "h5",
                 "type_preset": "h6",
                 "open_first": false,
-                "show_link": true,
-                "link_label": "Voir la fiche complète"
+                "show_link": false,
+                "link_label": "Voir la fiche complète",
+                "single_hide_degustation": true,
+                "link_label_single": "Voir la fiche produit"
               },
               "blocks": {}
             }
