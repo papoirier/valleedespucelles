@@ -1,0 +1,152 @@
+{%- doc -%}
+  Prochaine plage de cueillette au vignoble, sur les fiches des caisses.
+  Les plages viennent du métaobjet « cueillette » (debut, fin, note).
+  Rien ne s'affiche s'il n'y a aucune plage à venir.
+  Un petit script masque une plage dont l'heure de fin est passée, au cas où la
+  page aurait été servie depuis le cache, et affiche la suivante.
+{%- enddoc -%}
+
+{%- capture plages -%}
+  {%- render 'cueillette-plages', mode: 'bloc', afficher_note: block.settings.afficher_note -%}
+{%- endcapture -%}
+
+{%- if plages != blank -%}
+  <div class="cueillette" data-cueillette {{ block.shopify_attributes }}>
+    {%- if block.settings.titre != blank -%}
+      <p class="cueillette__titre {{ block.settings.heading_preset }}">{{ block.settings.titre }}</p>
+    {%- endif -%}
+    {%- if block.settings.texte != blank -%}
+      <p class="cueillette__texte">{{ block.settings.texte }}</p>
+    {%- endif -%}
+    <ul class="cueillette__plages" role="list">
+      {{ plages }}
+    </ul>
+    {%- if block.settings.adresse != blank -%}
+      <p class="cueillette__adresse">{{ block.settings.adresse | newline_to_br }}</p>
+    {%- endif -%}
+    {%- if block.settings.mention != blank -%}
+      <p class="cueillette__mention">{{ block.settings.mention }}</p>
+    {%- endif -%}
+  </div>
+
+  <script>
+    (function () {
+      var bloc = document.currentScript && document.currentScript.previousElementSibling;
+      if (!bloc || !bloc.hasAttribute('data-cueillette')) return;
+      var maintenant = Date.now() / 1000;
+      var plages = bloc.querySelectorAll('.cueillette__plage');
+      var visible = null;
+      plages.forEach(function (li) {
+        var avenir = Number(li.dataset.fin) > maintenant;
+        if (avenir && !visible) {
+          visible = li;
+          li.hidden = false;
+        } else {
+          li.hidden = true;
+        }
+      });
+      if (!visible) bloc.hidden = true;
+    })();
+  </script>
+{%- elsif request.design_mode -%}
+  <p {{ block.shopify_attributes }} style="padding: 0.75rem; border: 1px dashed currentColor; opacity: 0.7;">
+    Cueillette : aucune plage à venir dans le métaobjet « Cueillette ». Le bloc est masqué pour les visiteurs.
+  </p>
+{%- endif -%}
+
+{% stylesheet %}
+  .cueillette {
+    width: 100%;
+  }
+
+  .cueillette__titre {
+    margin: 0 0 0.5rem;
+  }
+
+  .cueillette p,
+  .cueillette ul {
+    margin: 0 0 0.35em;
+  }
+
+  .cueillette__plages {
+    list-style: none;
+    padding: 0;
+  }
+
+  .cueillette__date {
+    font-weight: var(--font-weight-bold, 600);
+  }
+
+  .cueillette__note {
+    display: block;
+  }
+
+  .cueillette__adresse,
+  .cueillette__mention {
+    opacity: 0.8;
+  }
+
+  .cueillette > :last-child {
+    margin-block-end: 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Cueillette au vignoble",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Affiche la prochaine plage du métaobjet « Cueillette » (champs debut, fin, note). Les plages passées disparaissent automatiquement."
+    },
+    {
+      "type": "text",
+      "id": "titre",
+      "label": "Titre",
+      "default": "Cueillette au vignoble"
+    },
+    {
+      "type": "select",
+      "id": "heading_preset",
+      "label": "Style du titre",
+      "options": [
+        { "value": "h4", "label": "H4" },
+        { "value": "h5", "label": "H5" },
+        { "value": "h6", "label": "H6" },
+        { "value": "paragraph", "label": "Paragraphe" }
+      ],
+      "default": "h5"
+    },
+    {
+      "type": "text",
+      "id": "texte",
+      "label": "Texte avant la date",
+      "default": "Prochaine plage de cueillette :"
+    },
+    {
+      "type": "checkbox",
+      "id": "afficher_note",
+      "label": "Afficher la note de la plage",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "adresse",
+      "label": "Adresse",
+      "default": "525, chemin de Saint-Armand\nSaint-Armand (QC) J0J 1T0"
+    },
+    {
+      "type": "text",
+      "id": "mention",
+      "label": "Mention",
+      "default": "Choisissez « Ramassage » au paiement. Une pièce d'identité pourrait vous être demandée."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cueillette au vignoble"
+    }
+  ]
+}
+{% endschema %}

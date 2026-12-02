@@ -1,0 +1,125 @@
+{%- doc -%}
+  Plages de cueillette au vignoble (métaobjet « cueillette » : debut, fin, note).
+
+  Ne garde que les plages dont l'heure de fin n'est pas passée, triées par date
+  de début. Les plages passées disparaissent d'elles-mêmes : rien à retirer à la main.
+
+  @param {string} mode - 'bloc' : liste des plages à venir (la première est visible,
+    les suivantes servent de relève si la page en cache est restée affichée après
+    la fin de la première).
+    'attributs' : met à jour les attributs du panier « Plage de cueillette » et
+    « _cueillette_agenda » (repris dans les courriels de commande).
+  @param {number} [max] - nombre maximal de plages rendues en mode 'bloc' (défaut 3)
+  @param {boolean} [afficher_note] - afficher la note de la plage (mode 'bloc')
+{%- enddoc -%}
+
+{%- liquid
+  assign now_s = 'now' | date: '%s' | plus: 0
+  assign cles = ''
+  for entree in shop.metaobjects.cueillette.values
+    if entree.debut == blank or entree.fin == blank
+      continue
+    endif
+    assign fin_s = entree.fin.value | date: '%s' | plus: 0
+    if fin_s > now_s
+      assign debut_s = entree.debut.value | date: '%s'
+      assign cles = cles | append: debut_s | append: '|' | append: entree.system.handle | append: ','
+    endif
+  endfor
+  assign cles = cles | split: ',' | sort
+
+  assign est_fr = false
+  if request.locale.iso_code contains 'fr'
+    assign est_fr = true
+  endif
+  assign jours = 'dimanche,lundi,mardi,mercredi,jeudi,vendredi,samedi' | split: ','
+  assign mois = 'janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre' | split: ','
+  assign max = max | default: 3
+-%}
+
+{%- capture plages -%}
+  {%- for cle in cles limit: max -%}
+    {%- liquid
+      assign handle = cle | split: '|' | last
+      assign plage = shop.metaobjects.cueillette[handle]
+      assign debut = plage.debut.value
+      assign fin = plage.fin.value
+      assign fin_s = fin | date: '%s'
+
+      if est_fr
+        assign wd = debut | date: '%w' | plus: 0
+        assign m = debut | date: '%-m' | minus: 1
+        assign j = debut | date: '%-d'
+        if j == '1'
+          assign j = '1er'
+        endif
+        assign h1 = debut | date: '%-H' | append: ' h'
+        assign mn = debut | date: '%M'
+        if mn != '00'
+          assign h1 = h1 | append: ' ' | append: mn
+        endif
+        assign h2 = fin | date: '%-H' | append: ' h'
+        assign mn = fin | date: '%M'
+        if mn != '00'
+          assign h2 = h2 | append: ' ' | append: mn
+        endif
+        assign texte = jours[wd] | append: ' ' | append: j | append: ' ' | append: mois[m] | append: ', de ' | append: h1 | append: ' à ' | append: h2
+      else
+        assign texte = debut | date: '%A, %B %-d, %-I:%M %p' | append: ' to '
+        assign texte_fin = fin | date: '%-I:%M %p'
+        assign texte = texte | append: texte_fin
+      endif
+
+      assign agenda = debut | date: '%Y%m%dT%H%M%S' | append: '/'
+      assign agenda_fin = fin | date: '%Y%m%dT%H%M%S'
+      assign agenda = agenda | append: agenda_fin
+    -%}
+
+    {%- if mode == 'attributs' -%}
+      {%- comment -%} Seule la première plage sert au panier. {%- endcomment -%}
+      {%- if forloop.first -%}{{ texte }}§{{ agenda }}{%- endif -%}
+    {%- else -%}
+      <li
+        class="cueillette__plage"
+        data-fin="{{ fin_s }}"
+        {% unless forloop.first %}
+          hidden
+        {% endunless %}
+      >
+        <span class="cueillette__date">{{ texte }}</span>
+        {%- if afficher_note and plage.note != blank -%}
+          <span class="cueillette__note">{{ plage.note.value }}</span>
+        {%- endif -%}
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if mode == 'attributs' -%}
+  {%- liquid
+    assign parties = plages | strip | split: '§'
+    assign attr_texte = parties[0] | default: ''
+    assign attr_agenda = parties[1] | default: ''
+    assign actuel_texte = cart.attributes['Plage de cueillette'] | default: ''
+    assign actuel_agenda = cart.attributes['_cueillette_agenda'] | default: ''
+  -%}
+  {%- if attr_texte != actuel_texte or attr_agenda != actuel_agenda -%}
+    <script>
+      (function () {
+        var root = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
+        fetch(root + 'cart/update.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            attributes: {
+              'Plage de cueillette': {{ attr_texte | json }},
+              _cueillette_agenda: {{ attr_agenda | json }}
+            }
+          })
+        }).catch(function () {});
+      })();
+    </script>
+  {%- endif -%}
+{%- else -%}
+  {{ plages }}
+{%- endif -%}

@@ -179,5 +179,7 @@
       {% render 'quick-add-modal' %}
     {% endif %}
     <script src="{{ 'custom-editorial.js' | asset_url }}" defer></script>
+    {%- comment -%} Plage de cueillette → attributs du panier (repris dans les courriels). {%- endcomment -%}
+    {% render 'cueillette-plages', mode: 'attributs' %}
   </body>
 </html>
