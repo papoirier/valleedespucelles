@@ -1,31 +1,46 @@
 {%- doc -%}
-  Prochaine plage de cueillette au vignoble, sur les fiches des caisses.
-  Les plages viennent du métaobjet « cueillette » (debut, fin, note).
+  Encadré des plages de cueillette à venir, sur les fiches des caisses.
+  Les plages viennent du métaobjet « cueillette » (debut, fin, lieu, adresse, note).
   Rien ne s'affiche s'il n'y a aucune plage à venir.
   Un petit script masque une plage dont l'heure de fin est passée, au cas où la
-  page aurait été servie depuis le cache, et affiche la suivante.
+  page aurait été servie depuis le cache.
 {%- enddoc -%}
 
 {%- capture plages -%}
-  {%- render 'cueillette-plages', mode: 'bloc', afficher_note: block.settings.afficher_note -%}
+  {%- render 'cueillette-plages',
+    mode: 'bloc',
+    max: block.settings.max,
+    afficher_adresse: block.settings.afficher_adresse,
+    afficher_note: block.settings.afficher_note
+  -%}
 {%- endcapture -%}
 
 {%- if plages != blank -%}
-  <div class="cueillette" data-cueillette {{ block.shopify_attributes }}>
+  <div
+    class="cueillette"
+    data-cueillette
+    style="
+      --cueillette-bordure: {{ block.settings.bordure }}px;
+      --cueillette-couleur-bordure: {{ block.settings.couleur_bordure | default: 'currentColor' }};
+      --cueillette-fond: {{ block.settings.couleur_fond | default: 'transparent' }};
+      --cueillette-rayon: {{ block.settings.rayon }}px;
+      --cueillette-padding: {{ block.settings.padding }}px;
+      --cueillette-espace: {{ block.settings.espace }}px;
+      --cueillette-marge-haut: {{ block.settings.marge_haut }}px;
+    "
+    {{ block.shopify_attributes }}
+  >
     {%- if block.settings.titre != blank -%}
-      <p class="cueillette__titre {{ block.settings.heading_preset }}">{{ block.settings.titre }}</p>
+      <p class="cueillette__titre {{ block.settings.titre_preset }}">{{ block.settings.titre }}</p>
     {%- endif -%}
     {%- if block.settings.texte != blank -%}
-      <p class="cueillette__texte">{{ block.settings.texte }}</p>
+      <div class="cueillette__texte {{ block.settings.texte_preset }}">{{ block.settings.texte }}</div>
     {%- endif -%}
-    <ul class="cueillette__plages" role="list">
+    <ul class="cueillette__plages {{ block.settings.texte_preset }}" role="list">
       {{ plages }}
     </ul>
-    {%- if block.settings.adresse != blank -%}
-      <p class="cueillette__adresse">{{ block.settings.adresse | newline_to_br }}</p>
-    {%- endif -%}
     {%- if block.settings.mention != blank -%}
-      <p class="cueillette__mention">{{ block.settings.mention }}</p>
+      <div class="cueillette__mention {{ block.settings.mention_preset }}">{{ block.settings.mention }}</div>
     {%- endif -%}
   </div>
 
@@ -34,18 +49,15 @@
       var bloc = document.currentScript && document.currentScript.previousElementSibling;
       if (!bloc || !bloc.hasAttribute('data-cueillette')) return;
       var maintenant = Date.now() / 1000;
-      var plages = bloc.querySelectorAll('.cueillette__plage');
-      var visible = null;
-      plages.forEach(function (li) {
-        var avenir = Number(li.dataset.fin) > maintenant;
-        if (avenir && !visible) {
-          visible = li;
-          li.hidden = false;
+      var restantes = 0;
+      bloc.querySelectorAll('.cueillette__plage').forEach(function (li) {
+        if (Number(li.dataset.fin) > maintenant) {
+          restantes++;
         } else {
           li.hidden = true;
         }
       });
-      if (!visible) bloc.hidden = true;
+      if (!restantes) bloc.hidden = true;
     })();
   </script>
 {%- elsif request.design_mode -%}
@@ -57,58 +69,106 @@
 {% stylesheet %}
   .cueillette {
     width: 100%;
-  }
-
-  .cueillette__titre {
-    margin: 0 0 0.5rem;
+    margin-block-start: var(--cueillette-marge-haut, 0);
+    padding: var(--cueillette-padding, 20px);
+    border: var(--cueillette-bordure, 1px) solid var(--cueillette-couleur-bordure, currentColor);
+    border-radius: var(--cueillette-rayon, 0);
+    background: var(--cueillette-fond, transparent);
+    display: flex;
+    flex-direction: column;
+    gap: var(--cueillette-espace, 12px);
   }
 
   .cueillette p,
   .cueillette ul {
-    margin: 0 0 0.35em;
+    margin: 0;
+  }
+
+  .cueillette__texte > :last-child,
+  .cueillette__mention > :last-child {
+    margin-block-end: 0;
   }
 
   .cueillette__plages {
     list-style: none;
     padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--cueillette-espace, 12px);
   }
 
-  .cueillette__date {
-    font-weight: var(--font-weight-bold, 600);
+  .cueillette__plage[hidden] {
+    display: none;
   }
 
-  .cueillette__note {
-    display: block;
+  .cueillette__plage + .cueillette__plage {
+    padding-block-start: var(--cueillette-espace, 12px);
+    border-block-start: var(--cueillette-bordure, 1px) solid var(--cueillette-couleur-bordure, currentColor);
   }
 
-  .cueillette__adresse,
-  .cueillette__mention {
-    opacity: 0.8;
-  }
-
-  .cueillette > :last-child {
-    margin-block-end: 0;
+  .cueillette__jour::first-letter {
+    text-transform: uppercase;
   }
 {% endstylesheet %}
 
 {% schema %}
 {
-  "name": "Cueillette au vignoble",
+  "name": "Cueillette",
   "tag": null,
   "settings": [
     {
       "type": "paragraph",
-      "content": "Affiche la prochaine plage du métaobjet « Cueillette » (champs debut, fin, note). Les plages passées disparaissent automatiquement."
+      "content": "Liste les plages à venir du métaobjet « Cueillette » (debut, fin, lieu, adresse, note). Les plages passées disparaissent automatiquement."
+    },
+    {
+      "type": "header",
+      "content": "Contenu"
     },
     {
       "type": "text",
       "id": "titre",
       "label": "Titre",
-      "default": "Cueillette au vignoble"
+      "default": "Cueillette"
+    },
+    {
+      "type": "richtext",
+      "id": "texte",
+      "label": "Texte avant les plages"
+    },
+    {
+      "type": "range",
+      "id": "max",
+      "label": "Nombre maximal de plages",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "afficher_adresse",
+      "label": "Afficher l'adresse",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "afficher_note",
+      "label": "Afficher la note",
+      "default": true
+    },
+    {
+      "type": "richtext",
+      "id": "mention",
+      "label": "Mention",
+      "default": "<p>Choisissez le lieu de ramassage au paiement. Une pièce d'identité pourrait vous être demandée.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Typographie"
     },
     {
       "type": "select",
-      "id": "heading_preset",
+      "id": "titre_preset",
       "label": "Style du titre",
       "options": [
         { "value": "h4", "label": "H4" },
@@ -119,33 +179,94 @@
       "default": "h5"
     },
     {
-      "type": "text",
-      "id": "texte",
-      "label": "Texte avant la date",
-      "default": "Prochaine plage de cueillette :"
+      "type": "select",
+      "id": "texte_preset",
+      "label": "Style des plages",
+      "options": [
+        { "value": "h5", "label": "H5" },
+        { "value": "h6", "label": "H6" },
+        { "value": "paragraph", "label": "Paragraphe" }
+      ],
+      "default": "paragraph"
     },
     {
-      "type": "checkbox",
-      "id": "afficher_note",
-      "label": "Afficher la note de la plage",
-      "default": true
+      "type": "select",
+      "id": "mention_preset",
+      "label": "Style de la mention",
+      "options": [
+        { "value": "h6", "label": "H6" },
+        { "value": "paragraph", "label": "Paragraphe" }
+      ],
+      "default": "paragraph"
     },
     {
-      "type": "textarea",
-      "id": "adresse",
-      "label": "Adresse",
-      "default": "525, chemin de Saint-Armand\nSaint-Armand (QC) J0J 1T0"
+      "type": "header",
+      "content": "Encadré"
     },
     {
-      "type": "text",
-      "id": "mention",
-      "label": "Mention",
-      "default": "Choisissez « Ramassage » au paiement. Une pièce d'identité pourrait vous être demandée."
+      "type": "range",
+      "id": "bordure",
+      "label": "Épaisseur de la bordure",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "color",
+      "id": "couleur_bordure",
+      "label": "Couleur de la bordure"
+    },
+    {
+      "type": "color",
+      "id": "couleur_fond",
+      "label": "Couleur de fond"
+    },
+    {
+      "type": "range",
+      "id": "rayon",
+      "label": "Arrondi des coins",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Marge intérieure",
+      "min": 8,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "espace",
+      "label": "Espace entre les éléments",
+      "min": 4,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "marge_haut",
+      "label": "Espace au-dessus de l'encadré",
+      "min": 0,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "default": 16
     }
   ],
   "presets": [
     {
-      "name": "Cueillette au vignoble"
+      "name": "Cueillette"
     }
   ]
 }

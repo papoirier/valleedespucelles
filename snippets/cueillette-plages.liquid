@@ -1,16 +1,19 @@
 {%- doc -%}
-  Plages de cueillette au vignoble (métaobjet « cueillette » : debut, fin, note).
+  Plages de cueillette (métaobjet « cueillette » : debut, fin, lieu, adresse, note).
 
   Ne garde que les plages dont l'heure de fin n'est pas passée, triées par date
-  de début. Les plages passées disparaissent d'elles-mêmes : rien à retirer à la main.
+  de début. Les plages passées disparaissent d'elles-mêmes.
 
-  @param {string} mode - 'bloc' : liste des plages à venir (la première est visible,
-    les suivantes servent de relève si la page en cache est restée affichée après
-    la fin de la première).
-    'attributs' : met à jour les attributs du panier « Plage de cueillette » et
-    « _cueillette_agenda » (repris dans les courriels de commande).
-  @param {number} [max] - nombre maximal de plages rendues en mode 'bloc' (défaut 3)
-  @param {boolean} [afficher_note] - afficher la note de la plage (mode 'bloc')
+  Le champ « lieu » doit être identique au nom de l'emplacement Shopify
+  (Settings → Locations) : le courriel « Ready for pickup » s'en sert pour
+  retrouver la plage du lieu choisi par le client.
+
+  @param {string} mode - 'bloc' : une <li> par plage à venir.
+    'attributs' : copie les plages à venir dans l'attribut de panier
+    « _cueillette_plages » (lieu|texte|dates;…), lu par les courriels.
+  @param {number} [max] - nombre maximal de plages (défaut 6)
+  @param {boolean} [afficher_adresse] - mode 'bloc'
+  @param {boolean} [afficher_note] - mode 'bloc'
 {%- enddoc -%}
 
 {%- liquid
@@ -34,10 +37,10 @@
   endif
   assign jours = 'dimanche,lundi,mardi,mercredi,jeudi,vendredi,samedi' | split: ','
   assign mois = 'janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre' | split: ','
-  assign max = max | default: 3
+  assign max = max | default: 6
 -%}
 
-{%- capture plages -%}
+{%- capture sortie -%}
   {%- for cle in cles limit: max -%}
     {%- liquid
       assign handle = cle | split: '|' | last
@@ -45,6 +48,7 @@
       assign debut = plage.debut.value
       assign fin = plage.fin.value
       assign fin_s = fin | date: '%s'
+      assign lieu = plage.lieu.value | default: ''
 
       if est_fr
         assign wd = debut | date: '%w' | plus: 0
@@ -63,12 +67,15 @@
         if mn != '00'
           assign h2 = h2 | append: ' ' | append: mn
         endif
-        assign texte = jours[wd] | append: ' ' | append: j | append: ' ' | append: mois[m] | append: ', de ' | append: h1 | append: ' à ' | append: h2
+        assign jour = jours[wd] | append: ' ' | append: j | append: ' ' | append: mois[m]
+        assign heures = 'de ' | append: h1 | append: ' à ' | append: h2
       else
-        assign texte = debut | date: '%A, %B %-d, %-I:%M %p' | append: ' to '
-        assign texte_fin = fin | date: '%-I:%M %p'
-        assign texte = texte | append: texte_fin
+        assign jour = debut | date: '%A, %B %-d'
+        assign heures = debut | date: '%-I:%M %p' | append: ' to '
+        assign h2 = fin | date: '%-I:%M %p'
+        assign heures = heures | append: h2
       endif
+      assign texte = jour | append: ', ' | append: heures
 
       assign agenda = debut | date: '%Y%m%dT%H%M%S' | append: '/'
       assign agenda_fin = fin | date: '%Y%m%dT%H%M%S'
@@ -76,19 +83,26 @@
     -%}
 
     {%- if mode == 'attributs' -%}
-      {%- comment -%} Seule la première plage sert au panier. {%- endcomment -%}
-      {%- if forloop.first -%}{{ texte }}§{{ agenda }}{%- endif -%}
+      {%- comment -%} Les séparateurs | et ; sont retirés des valeurs. {%- endcomment -%}
+      {{- lieu | replace: '|', '/' | replace: ';', ',' -}}|{{- texte | replace: ';', ',' -}}|{{- agenda -}}
+      {%- unless forloop.last -%};{%- endunless -%}
     {%- else -%}
-      <li
-        class="cueillette__plage"
-        data-fin="{{ fin_s }}"
-        {% unless forloop.first %}
-          hidden
-        {% endunless %}
-      >
-        <span class="cueillette__date">{{ texte }}</span>
+      <li class="cueillette__plage" data-fin="{{ fin_s }}">
+        <p class="cueillette__quand">
+          <span class="cueillette__jour">{{ jour }}</span>,
+          <span class="cueillette__heures">{{ heures }}</span>
+        </p>
+        {%- if lieu != blank or afficher_adresse and plage.adresse != blank -%}
+          <p class="cueillette__ou">
+            {%- if lieu != blank -%}<span class="cueillette__lieu">{{ lieu }}</span>{%- endif -%}
+            {%- if afficher_adresse and plage.adresse != blank -%}
+              {%- if lieu != blank -%}<br>{%- endif -%}
+              <span class="cueillette__adresse">{{ plage.adresse.value | escape | newline_to_br }}</span>
+            {%- endif -%}
+          </p>
+        {%- endif -%}
         {%- if afficher_note and plage.note != blank -%}
-          <span class="cueillette__note">{{ plage.note.value }}</span>
+          <p class="cueillette__note">{{ plage.note.value }}</p>
         {%- endif -%}
       </li>
     {%- endif -%}
@@ -97,13 +111,14 @@
 
 {%- if mode == 'attributs' -%}
   {%- liquid
-    assign parties = plages | strip | split: '§'
-    assign attr_texte = parties[0] | default: ''
-    assign attr_agenda = parties[1] | default: ''
-    assign actuel_texte = cart.attributes['Plage de cueillette'] | default: ''
-    assign actuel_agenda = cart.attributes['_cueillette_agenda'] | default: ''
+    assign valeur = sortie | strip
+    assign actuel = cart.attributes['_cueillette_plages'] | default: ''
+    assign anciens = false
+    if cart.attributes['Plage de cueillette'] != blank or cart.attributes['_cueillette_agenda'] != blank
+      assign anciens = true
+    endif
   -%}
-  {%- if attr_texte != actuel_texte or attr_agenda != actuel_agenda -%}
+  {%- if valeur != actuel or anciens -%}
     <script>
       (function () {
         var root = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
@@ -112,8 +127,9 @@
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
             attributes: {
-              'Plage de cueillette': {{ attr_texte | json }},
-              _cueillette_agenda: {{ attr_agenda | json }}
+              _cueillette_plages: {{ valeur | json }},
+              'Plage de cueillette': '',
+              _cueillette_agenda: ''
             }
           })
         }).catch(function () {});
@@ -121,5 +137,5 @@
     </script>
   {%- endif -%}
 {%- else -%}
-  {{ plages }}
+  {{ sortie }}
 {%- endif -%}

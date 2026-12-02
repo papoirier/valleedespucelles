@@ -287,14 +287,24 @@
             },
             "cueillette_Pk3vQa": {
               "type": "cueillette",
-              "name": "Cueillette au vignoble",
+              "name": "Cueillette",
               "settings": {
-                "titre": "Cueillette au vignoble",
-                "heading_preset": "h5",
-                "texte": "Prochaine plage de cueillette :",
+                "titre": "Cueillette",
+                "texte": "",
+                "max": 4,
+                "afficher_adresse": true,
                 "afficher_note": true,
-                "adresse": "525, chemin de Saint-Armand\nSaint-Armand (QC) J0J 1T0",
-                "mention": "Choisissez « Ramassage » au paiement. Une pièce d'identité pourrait vous être demandée."
+                "mention": "<p>Choisissez le lieu de ramassage au paiement. Une pièce d'identité pourrait vous être demandée.</p>",
+                "titre_preset": "h5",
+                "texte_preset": "paragraph",
+                "mention_preset": "paragraph",
+                "bordure": 1,
+                "couleur_bordure": "",
+                "couleur_fond": "",
+                "rayon": 0,
+                "padding": 20,
+                "espace": 12,
+                "marge_haut": 16
               },
               "blocks": {}
             },
@@ -321,9 +331,9 @@
             "divider_VJhene",
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",
-            "cueillette_Pk3vQa",
             "text_aEtTtq",
-            "cuvees_caisse_T7kcBN"
+            "cuvees_caisse_T7kcBN",
+            "cueillette_Pk3vQa"
           ]
         }
       },
