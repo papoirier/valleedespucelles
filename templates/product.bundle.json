@@ -331,7 +331,7 @@
                 "rdv_lieu": "Vignoble",
                 "rdv_texte": "ou sur rendez-vous ([EMAIL])",
                 "rdv_seul": "Sur rendez-vous ([EMAIL])",
-                "mention": "<p>Choisissez le lieu de ramassage au paiement.<br/>Une pièce d'identité pourrait vous être demandée.</p>",
+                "mention": "<p>Au paiement, choisissez votre lieu de ramassage (cliquez sur <em>autre emplacement</em>).<br/>Une pièce d'identité peut être demandée.</p>",
                 "titre_preset": "h5",
                 "texte_preset": "paragraph",
                 "mention_preset": "paragraph",
