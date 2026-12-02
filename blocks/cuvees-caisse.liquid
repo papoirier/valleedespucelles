@@ -107,76 +107,12 @@
               Les champs en texte enrichi (vinification, dégustation) gardent
               leurs paragraphes.
             {% endcomment %}
-            {%- assign ordre = block.settings.ordre | default: 'millesime, taux_alcool, cepages, couleur, agriculture, lieu, parcelles, densite, taille, vinification, elevage, ingredients, intrants' | split: ',' -%}
-            {%- for cle_brute in ordre -%}
-              {%- assign cle = cle_brute | strip -%}
-              {%- case cle -%}
-                {%- when 'millesime' -%}
-                  {% if block.settings.champ_millesime and t.millesime != blank %}
-                    <p><span class="cuvees-caisse__label">Millésime :</span> {{ t.millesime.value }}</p>
-                  {% endif %}
-                {%- when 'cepages' -%}
-                  {% if block.settings.champ_cepages and t.cepages != blank %}
-                    <p><span class="cuvees-caisse__label">Cépage(s) :</span> {{ t.cepages | metafield_text: field: 'nom' }}</p>
-                  {% endif %}
-                {%- when 'couleur' -%}
-                  {% if block.settings.champ_couleur and t.couleur != blank %}
-                    <p><span class="cuvees-caisse__label">Couleur :</span> {{ t.couleur | metafield_text: field: 'nom' }}</p>
-                  {% endif %}
-                {%- when 'taux_alcool' -%}
-                  {% if block.settings.champ_taux_alcool and t.taux_alcool != blank %}
-                    <p><span class="cuvees-caisse__label">Taux d'alcool :</span> {{ t.taux_alcool.value }}&nbsp;% alc./vol.</p>
-                  {% endif %}
-                {%- when 'agriculture' -%}
-                  {% if block.settings.champ_agriculture and c.agriculture != blank %}
-                    <p><span class="cuvees-caisse__label">Agriculture :</span> {{ c.agriculture | metafield_text: field: 'nom' }}</p>
-                  {% endif %}
-                {%- when 'lieu' -%}
-                  {% if block.settings.champ_lieu and t.lieu != blank %}
-                    <p><span class="cuvees-caisse__label">Lieu de récolte :</span> {{ t.lieu | metafield_text: field: 'nom' }}</p>
-                  {% endif %}
-                {%- when 'parcelles' -%}
-                  {% if block.settings.champ_parcelles and t.parcelles != blank %}
-                    <p><span class="cuvees-caisse__label">Parcelle(s) :</span> {{ t.parcelles | metafield_text: field: 'nom' }}</p>
-                  {% endif %}
-                {%- when 'densite' -%}
-                  {% if block.settings.champ_densite and t.densite_plantation != blank %}
-                    <p><span class="cuvees-caisse__label">Densité de plantation :</span> {{ t.densite_plantation.value | round }}{% if block.settings.densite_unite != blank %}&nbsp;{{ block.settings.densite_unite }}{% endif %}</p>
-                  {% endif %}
-                {%- when 'taille' -%}
-                  {% if block.settings.champ_taille and t.taille != blank %}
-                    <p><span class="cuvees-caisse__label">Taille :</span> {{ t.taille | metafield_text: field: 'nom' }}</p>
-                  {% endif %}
-                {%- when 'elevage' -%}
-                  {% if block.settings.champ_elevage and t.elevage != blank %}
-                    <p><span class="cuvees-caisse__label">Élevage :</span> {{ t.elevage | metafield_text: field: 'nom' }}</p>
-                  {% endif %}
-                {%- when 'ingredients' -%}
-                  {% if block.settings.champ_ingredients and c.ingredients != blank %}
-                    <p><span class="cuvees-caisse__label">Ingrédients :</span> {{ c.ingredients | metafield_text: field: 'nom' }}</p>
-                  {% endif %}
-                {%- when 'intrants' -%}
-                  {% if block.settings.champ_intrants and t.intrants != blank %}
-                    <p><span class="cuvees-caisse__label">Intrants œnologiques :</span> {{ t.intrants | metafield_text: field: 'nom' }}</p>
-                  {% endif %}
-                {%- when 'vinification' -%}
-                  {% if block.settings.champ_vinification and t.vinification != blank %}
-                    {%- comment -%} Sur la même ligne que le libellé : texte brut (les paragraphes sont joints). {%- endcomment -%}
-                    <p><span class="cuvees-caisse__label">Vinification :</span> {{ t.vinification | metafield_text }}</p>
-                  {% endif %}
-              {%- endcase -%}
-            {%- endfor -%}
-
-            {% if block.settings.champ_degustation and show_degustation and c.degustation != blank %}
-              <div class="cuvees-caisse__degustation">
-                <p class="cuvees-caisse__label">Notes de dégustation :</p>
-                {% if c.degustation.type == 'rich_text_field' %}
-                  <div class="rte">{{ c.degustation | metafield_tag }}</div>
-                {% else %}
-                  <p>{{ c.degustation.value | escape | newline_to_br }}</p>
-                {% endif %}
-              </div>
-            {% endif %}
+            {%- render 'fiche-cuvee-champs',
+              t: t,
+              c: c,
+              reglages: block.settings,
+              show_degustation: show_degustation
+            -%}
 
             {% if block.settings.show_link and use_fiches == false %}
               <p class="cuvees-caisse__lien">

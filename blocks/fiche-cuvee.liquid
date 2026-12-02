@@ -1,0 +1,155 @@
+{%- doc -%}
+  Fiche technique d'une bouteille : champs du métaobjet « cuvee » relié par le
+  métachamp produit custom.fiche_cuvee, plus le format (custom.format).
+  Mêmes interrupteurs et même réglage d'ordre que le bloc « Cuvées de la caisse ».
+{%- enddoc -%}
+
+{%- assign fiche = closest.product.metafields.custom.fiche_cuvee.value -%}
+
+{%- if fiche != blank -%}
+  <div class="cuvees-caisse__fiche fiche-cuvee" {{ block.shopify_attributes }}>
+    {%- render 'fiche-cuvee-champs',
+      t: fiche,
+      c: fiche,
+      reglages: block.settings,
+      format_produit: closest.product.metafields.custom.format,
+      ordre_defaut: 'millesime, format, taux_alcool, cepages, couleur, agriculture, lieu, parcelles, densite, taille, vinification, elevage, ingredients, intrants'
+    -%}
+  </div>
+{%- elsif request.design_mode -%}
+  <p {{ block.shopify_attributes }} style="padding: 0.75rem; border: 1px dashed currentColor; opacity: 0.7;">
+    Fiche technique : aucune cuvée reliée (métachamp custom.fiche_cuvee) à « {{ closest.product.title | default: 'produit introuvable' }} ».
+  </p>
+{%- endif -%}
+
+{% stylesheet %}
+  .fiche-cuvee {
+    width: 100%;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Fiche technique (cuvée)",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Affiche la fiche de la cuvée liée au produit (métachamp custom.fiche_cuvee), avec le format du produit (custom.format)."
+    },
+    {
+      "type": "header",
+      "content": "Champs affichés"
+    },
+    {
+      "type": "text",
+      "id": "ordre",
+      "label": "Ordre des champs",
+      "info": "Clés séparées par des virgules : millesime, format, taux_alcool, cepages, couleur, agriculture, lieu, parcelles, densite, taille, vinification, elevage, ingredients, intrants. Les notes de dégustation restent toujours à la fin.",
+      "default": "millesime, format, taux_alcool, cepages, couleur, agriculture, lieu, parcelles, densite, taille, vinification, elevage, ingredients, intrants"
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_millesime",
+      "label": "Millésime",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_format",
+      "label": "Format (métachamp du produit)",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_cepages",
+      "label": "Cépage(s)",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_couleur",
+      "label": "Couleur",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_taux_alcool",
+      "label": "Taux d'alcool",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_agriculture",
+      "label": "Agriculture",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_lieu",
+      "label": "Lieu de récolte",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_parcelles",
+      "label": "Parcelle(s)",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_densite",
+      "label": "Densité de plantation",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "densite_unite",
+      "label": "Unité de la densité",
+      "default": "pieds/ha",
+      "visible_if": "{{ block.settings.champ_densite }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_taille",
+      "label": "Taille",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_elevage",
+      "label": "Élevage",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_ingredients",
+      "label": "Ingrédients",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_intrants",
+      "label": "Intrants œnologiques",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_vinification",
+      "label": "Vinification",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "champ_degustation",
+      "label": "Notes de dégustation",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Fiche technique (cuvée)"
+    }
+  ]
+}
+{% endschema %}
