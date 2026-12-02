@@ -22,67 +22,67 @@
   {%- case cle -%}
     {%- when 'format' -%}
       {% if reglages.champ_format and format_produit != blank %}
-        <p><span class="cuvees-caisse__label">Format :</span> {{ format_produit | metafield_tag }}</p>
+        <p><span class="cuvees-caisse__label">{{ 'fiche.format' | t }}</span> {{ format_produit | metafield_tag }}</p>
       {% endif %}
     {%- when 'millesime' -%}
       {% if reglages.champ_millesime and t.millesime != blank %}
-        <p><span class="cuvees-caisse__label">Millésime :</span> {{ t.millesime.value }}</p>
+        <p><span class="cuvees-caisse__label">{{ 'fiche.millesime' | t }}</span> {{ t.millesime.value }}</p>
       {% endif %}
     {%- when 'cepages' -%}
       {% if reglages.champ_cepages and t.cepages != blank %}
-        <p><span class="cuvees-caisse__label">Cépage(s) :</span> {{ t.cepages | metafield_text: field: 'nom' }}</p>
+        <p><span class="cuvees-caisse__label">{{ 'fiche.cepages' | t }}</span> {{ t.cepages | metafield_text: field: 'nom' }}</p>
       {% endif %}
     {%- when 'couleur' -%}
       {% if reglages.champ_couleur and t.couleur != blank %}
-        <p><span class="cuvees-caisse__label">Couleur :</span> {{ t.couleur | metafield_text: field: 'nom' }}</p>
+        <p><span class="cuvees-caisse__label">{{ 'fiche.couleur' | t }}</span> {{ t.couleur | metafield_text: field: 'nom' }}</p>
       {% endif %}
     {%- when 'taux_alcool' -%}
       {% if reglages.champ_taux_alcool and t.taux_alcool != blank %}
-        <p><span class="cuvees-caisse__label">Taux d'alcool :</span> {{ t.taux_alcool.value }}&nbsp;% alc./vol.</p>
+        <p><span class="cuvees-caisse__label">{{ 'fiche.taux_alcool' | t }}</span> {{ t.taux_alcool.value }}&nbsp;% alc./vol.</p>
       {% endif %}
     {%- when 'agriculture' -%}
       {% if reglages.champ_agriculture and c.agriculture != blank %}
-        <p><span class="cuvees-caisse__label">Agriculture :</span> {{ c.agriculture | metafield_text: field: 'nom' }}</p>
+        <p><span class="cuvees-caisse__label">{{ 'fiche.agriculture' | t }}</span> {{ c.agriculture | metafield_text: field: 'nom' }}</p>
       {% endif %}
     {%- when 'lieu' -%}
       {% if reglages.champ_lieu and t.lieu != blank %}
-        <p><span class="cuvees-caisse__label">Lieu de récolte :</span> {{ t.lieu | metafield_text: field: 'nom' }}</p>
+        <p><span class="cuvees-caisse__label">{{ 'fiche.lieu' | t }}</span> {{ t.lieu | metafield_text: field: 'nom' }}</p>
       {% endif %}
     {%- when 'parcelles' -%}
       {% if reglages.champ_parcelles and t.parcelles != blank %}
-        <p><span class="cuvees-caisse__label">Parcelle(s) :</span> {{ t.parcelles | metafield_text: field: 'nom' }}</p>
+        <p><span class="cuvees-caisse__label">{{ 'fiche.parcelles' | t }}</span> {{ t.parcelles | metafield_text: field: 'nom' }}</p>
       {% endif %}
     {%- when 'densite' -%}
       {% if reglages.champ_densite and t.densite_plantation != blank %}
-        <p><span class="cuvees-caisse__label">Densité de plantation :</span> {{ t.densite_plantation.value | round }}{% if reglages.densite_unite != blank %}&nbsp;{{ reglages.densite_unite }}{% endif %}</p>
+        <p><span class="cuvees-caisse__label">{{ 'fiche.densite' | t }}</span> {{ t.densite_plantation.value | round }}{% if reglages.densite_unite != blank %}&nbsp;{{ reglages.densite_unite }}{% endif %}</p>
       {% endif %}
     {%- when 'taille' -%}
       {% if reglages.champ_taille and t.taille != blank %}
-        <p><span class="cuvees-caisse__label">Taille :</span> {{ t.taille | metafield_text: field: 'nom' }}</p>
+        <p><span class="cuvees-caisse__label">{{ 'fiche.taille' | t }}</span> {{ t.taille | metafield_text: field: 'nom' }}</p>
       {% endif %}
     {%- when 'elevage' -%}
       {% if reglages.champ_elevage and t.elevage != blank %}
-        <p><span class="cuvees-caisse__label">Élevage :</span> {{ t.elevage | metafield_text: field: 'nom' }}</p>
+        <p><span class="cuvees-caisse__label">{{ 'fiche.elevage' | t }}</span> {{ t.elevage | metafield_text: field: 'nom' }}</p>
       {% endif %}
     {%- when 'ingredients' -%}
       {% if reglages.champ_ingredients and c.ingredients != blank %}
-        <p><span class="cuvees-caisse__label">Ingrédients :</span> {{ c.ingredients | metafield_text: field: 'nom' }}</p>
+        <p><span class="cuvees-caisse__label">{{ 'fiche.ingredients' | t }}</span> {{ c.ingredients | metafield_text: field: 'nom' }}</p>
       {% endif %}
     {%- when 'intrants' -%}
       {% if reglages.champ_intrants and t.intrants != blank %}
-        <p><span class="cuvees-caisse__label">Intrants œnologiques :</span> {{ t.intrants | metafield_text: field: 'nom' }}</p>
+        <p><span class="cuvees-caisse__label">{{ 'fiche.intrants' | t }}</span> {{ t.intrants | metafield_text: field: 'nom' }}</p>
       {% endif %}
     {%- when 'vinification' -%}
       {% if reglages.champ_vinification and t.vinification != blank %}
         {%- comment -%} Sur la même ligne que le libellé : texte brut (les paragraphes sont joints). {%- endcomment -%}
-        <p><span class="cuvees-caisse__label">Vinification :</span> {{ t.vinification | metafield_text }}</p>
+        <p><span class="cuvees-caisse__label">{{ 'fiche.vinification' | t }}</span> {{ t.vinification | metafield_text }}</p>
       {% endif %}
   {%- endcase -%}
 {%- endfor -%}
 
 {% if reglages.champ_degustation and show_degustation and c.degustation != blank %}
   <div class="cuvees-caisse__degustation">
-    <p class="cuvees-caisse__label">Notes de dégustation :</p>
+    <p class="cuvees-caisse__label">{{ 'fiche.degustation' | t }}</p>
     {% if c.degustation.type == 'rich_text_field' %}
       <div class="rte">{{ c.degustation | metafield_tag }}</div>
     {% else %}

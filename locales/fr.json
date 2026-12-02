@@ -416,5 +416,22 @@
       "one": "Enfin, votre <a href=\"{{ url }}\">panier</a> contient 1 article.",
       "other": "Enfin, votre <a href=\"{{ url }}\">panier</a> contient {{ count }} articles."
     }
+  },
+  "fiche": {
+    "format": "Format :",
+    "millesime": "Millésime :",
+    "cepages": "Cépage(s) :",
+    "couleur": "Couleur :",
+    "taux_alcool": "Taux d'alcool :",
+    "agriculture": "Agriculture :",
+    "lieu": "Lieu de récolte :",
+    "parcelles": "Parcelle(s) :",
+    "densite": "Densité de plantation :",
+    "taille": "Taille :",
+    "elevage": "Élevage :",
+    "ingredients": "Ingrédients :",
+    "intrants": "Intrants œnologiques :",
+    "vinification": "Vinification :",
+    "degustation": "Notes de dégustation :"
   }
 }
