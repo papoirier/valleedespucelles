@@ -506,6 +506,15 @@
 
   .cart__age-confirmation {
     font-size: var(--cart-font-size--sm);
+    /* De l'air entre la case 18 ans et le bouton Payer (plus sur mobile, où on touche du doigt) */
+    margin-block-end: 12px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .cart__age-confirmation {
+      margin-block-start: 8px;
+      margin-block-end: 24px;
+    }
   }
 
   .cart__age-confirmation .checkbox__label {
