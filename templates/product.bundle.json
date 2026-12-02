@@ -285,34 +285,6 @@
               },
               "blocks": {}
             },
-            "cueillette_Pk3vQa": {
-              "type": "cueillette",
-              "name": "Cueillette",
-              "settings": {
-                "titre": "Cueillette",
-                "texte": "",
-                "max": 4,
-                "afficher_adresse": true,
-                "afficher_note": true,
-                "afficher_rdv": true,
-                "rdv_lieu": "Vignoble",
-                "rdv_texte": "ou sur rendez-vous ([EMAIL])",
-                "rdv_seul": "Sur rendez-vous ([EMAIL])",
-                "mention": "<p>Choisissez le lieu de ramassage au paiement.<br>Une pièce d'identité pourrait vous être demandée.</p>",
-                "titre_preset": "h5",
-                "texte_preset": "paragraph",
-                "mention_preset": "paragraph",
-                "cadre": true,
-                "bordure": 1,
-                "couleur_bordure": "",
-                "couleur_fond": "",
-                "rayon": 0,
-                "padding": 20,
-                "espace": 12,
-                "marge_haut": 16
-              },
-              "blocks": {}
-            },
             "cuvees_caisse_T7kcBN": {
               "type": "cuvees-caisse",
               "name": "Cuvées de la caisse",
@@ -327,6 +299,34 @@
                 "link_label": "Voir la fiche complète",
                 "single_hide_degustation": true,
                 "link_label_single": "Voir la fiche produit"
+              },
+              "blocks": {}
+            },
+            "cueillette_Pk3vQa": {
+              "type": "cueillette",
+              "name": "Cueillette",
+              "settings": {
+                "titre": "Cueillette",
+                "texte": "",
+                "max": 4,
+                "afficher_adresse": true,
+                "afficher_note": true,
+                "afficher_rdv": true,
+                "rdv_lieu": "Vignoble",
+                "rdv_texte": "ou sur rendez-vous ([EMAIL])",
+                "rdv_seul": "Sur rendez-vous ([EMAIL])",
+                "mention": "<p>Choisissez le lieu de ramassage au paiement.<br/>Une pièce d'identité pourrait vous être demandée.</p>",
+                "titre_preset": "h5",
+                "texte_preset": "paragraph",
+                "mention_preset": "paragraph",
+                "cadre": false,
+                "bordure": 1,
+                "couleur_bordure": "",
+                "couleur_fond": "#F8F5DD",
+                "rayon": 0,
+                "padding": 20,
+                "espace": 12,
+                "marge_haut": 16
               },
               "blocks": {}
             }
