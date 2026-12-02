@@ -2,9 +2,15 @@
   Affiche les données techniques de chaque cuvée contenue dans une caisse mixte,
   une rangée d'accordéon par cuvée.
 
-  Source : métachamp produit « custom.cuvees » (Liste de références de produits)
-  rempli sur le produit de la caisse. Les données de chaque cuvée sont lues
-  directement dans ses propres métachamps : rien à ressaisir.
+  Source principale : métachamp produit « custom.fiches_cuvees » (liste de
+  références au métaobjet « cuvee »). Les métaobjets ne dépendent pas des
+  catalogues : les fiches s'affichent aussi pour les particuliers (D2C), même si
+  les bouteilles sont exclues de leur catalogue.
+
+  Repli (transition) : si custom.fiches_cuvees est vide, l'ancien métachamp
+  « custom.cuvees » (références de produits bouteilles) est utilisé. Attention :
+  ces références sont vides pour un visiteur dont le catalogue exclut les
+  bouteilles.
 
   Caisse d'une seule cuvée : le titre singulier (heading_single) remplace le
   titre pluriel et, si la caisse n'a pas de description, celle de la cuvée
@@ -13,7 +19,13 @@
 
 {% liquid
   assign caisse = closest.product
-  assign cuvees = caisse.metafields.custom.cuvees.value
+  assign use_fiches = false
+  assign cuvees = caisse.metafields.custom.fiches_cuvees.value
+  if cuvees != blank
+    assign use_fiches = true
+  else
+    assign cuvees = caisse.metafields.custom.cuvees.value
+  endif
   assign is_single = false
   if cuvees.size == 1
     assign is_single = true
@@ -37,7 +49,7 @@
 
 {% if cuvees != blank %}
   <div class="cuvees-caisse__wrapper" {{ block.shopify_attributes }}>
-  {% if is_single and block.settings.single_description and caisse.description == blank %}
+  {% if is_single and block.settings.single_description and caisse.description == blank and use_fiches == false %}
     {% assign cuvee_unique = cuvees | first %}
     {% if cuvee_unique.description != blank %}
       <div class="cuvees-caisse__description rte">{{ cuvee_unique.description }}</div>
@@ -60,8 +72,15 @@
   >
     {% for cuvee in cuvees %}
       {% liquid
-        assign t = cuvee.metafields.technique
-        assign c = cuvee.metafields.custom
+        if use_fiches
+          assign t = cuvee
+          assign c = cuvee
+          assign cuvee_titre = cuvee.nom.value
+        else
+          assign t = cuvee.metafields.technique
+          assign c = cuvee.metafields.custom
+          assign cuvee_titre = cuvee.title
+        endif
         assign is_open = false
         if block.settings.open_first and forloop.first
           assign is_open = true
@@ -71,7 +90,7 @@
       {% capture row %}
         <details class="details" data-testid="accordion-details" {% if is_open %}open{% endif %}>
           <summary class="details__header">
-            {{ cuvee.title }}
+            {{ cuvee_titre }}
             <span class="svg-wrapper icon-caret icon-animated">
               {{- 'icon-caret.svg' | inline_asset_content -}}
             </span>
@@ -119,7 +138,7 @@
               </div>
             {% endif %}
 
-            {% if block.settings.show_link %}
+            {% if block.settings.show_link and use_fiches == false %}
               <p class="cuvees-caisse__lien">
                 <a href="{{ cuvee.url }}">{{ link_label }}</a>
               </p>
@@ -141,7 +160,7 @@
   {% render 'accordion-styles' %}
 {% elsif request.design_mode %}
   <p {{ block.shopify_attributes }} style="padding: 0.75rem; border: 1px dashed currentColor; opacity: 0.7;">
-    Cuvées de la caisse : aucune cuvée trouvée dans le métachamp custom.cuvees de « {{ closest.product.title | default: 'produit introuvable' }} ».
+    Cuvées de la caisse : aucune cuvée trouvée dans les métachamps custom.fiches_cuvees ou custom.cuvees de « {{ closest.product.title | default: 'produit introuvable' }} ».
   </p>
 {% endif %}
 
@@ -191,7 +210,7 @@
   "settings": [
     {
       "type": "paragraph",
-      "content": "Affiche une rangée par cuvée listée dans le métachamp produit custom.cuvees."
+      "content": "Affiche une rangée par cuvée listée dans le métachamp produit custom.fiches_cuvees (métaobjets Cuvée). Repli : custom.cuvees (produits bouteilles)."
     },
     {
       "type": "text",
