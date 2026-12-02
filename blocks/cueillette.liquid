@@ -6,12 +6,22 @@
   page aurait été servie depuis le cache.
 {%- enddoc -%}
 
+{%- liquid
+  assign rdv_lieu = ''
+  if block.settings.afficher_rdv
+    assign rdv_lieu = block.settings.rdv_lieu
+  endif
+-%}
+
 {%- capture plages -%}
   {%- render 'cueillette-plages',
     mode: 'bloc',
     max: block.settings.max,
     afficher_adresse: block.settings.afficher_adresse,
-    afficher_note: block.settings.afficher_note
+    afficher_note: block.settings.afficher_note,
+    rdv_lieu: rdv_lieu,
+    rdv_texte: block.settings.rdv_texte,
+    rdv_seul: block.settings.rdv_seul
   -%}
 {%- endcapture -%}
 
@@ -51,7 +61,7 @@
       var maintenant = Date.now() / 1000;
       var restantes = 0;
       bloc.querySelectorAll('.cueillette__plage').forEach(function (li) {
-        if (Number(li.dataset.fin) > maintenant) {
+        if (!li.dataset.fin || Number(li.dataset.fin) > maintenant) {
           restantes++;
         } else {
           li.hidden = true;
@@ -101,13 +111,13 @@
     display: none;
   }
 
-  .cueillette__plage + .cueillette__plage {
+  .cueillette__plage:not([hidden]) ~ .cueillette__plage:not([hidden]) {
     padding-block-start: var(--cueillette-espace, 12px);
     border-block-start: var(--cueillette-bordure, 1px) solid var(--cueillette-couleur-bordure, currentColor);
   }
 
-  .cueillette__jour::first-letter {
-    text-transform: uppercase;
+  .cueillette__lieu {
+    font-weight: var(--font-weight-bold, 600);
   }
 {% endstylesheet %}
 
@@ -155,6 +165,32 @@
       "id": "afficher_note",
       "label": "Afficher la note",
       "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "afficher_rdv",
+      "label": "Offrir aussi le ramassage sur rendez-vous",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "rdv_lieu",
+      "label": "Lieu des rendez-vous",
+      "info": "Identique au champ « lieu » des plages concernées (et au nom de l'emplacement Shopify).",
+      "default": "Vignoble"
+    },
+    {
+      "type": "text",
+      "id": "rdv_texte",
+      "label": "Ajout après la plage de ce lieu",
+      "info": "[EMAIL] devient un lien vers info@ (adresse cachée aux robots).",
+      "default": "ou sur rendez-vous ([EMAIL])"
+    },
+    {
+      "type": "text",
+      "id": "rdv_seul",
+      "label": "Texte si ce lieu n'a aucune plage à venir",
+      "default": "sur rendez-vous ([EMAIL])"
     },
     {
       "type": "richtext",

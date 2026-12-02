@@ -14,6 +14,9 @@
   @param {number} [max] - nombre maximal de plages (défaut 6)
   @param {boolean} [afficher_adresse] - mode 'bloc'
   @param {boolean} [afficher_note] - mode 'bloc'
+  @param {string} [rdv_lieu] - mode 'bloc' : lieu qui accepte aussi les rendez-vous
+  @param {string} [rdv_texte] - ajouté après la dernière plage de ce lieu (ex. « ou sur rendez-vous ([EMAIL]) »)
+  @param {string} [rdv_seul] - ligne affichée pour ce lieu s'il n'a aucune plage à venir
 {%- enddoc -%}
 
 {%- liquid
@@ -38,6 +41,18 @@
   assign jours = 'dimanche,lundi,mardi,mercredi,jeudi,vendredi,samedi' | split: ','
   assign mois = 'janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre' | split: ','
   assign max = max | default: 6
+  assign rdv_lieu = rdv_lieu | default: '' | strip
+  assign rdv_total = 0
+  if rdv_lieu != blank
+    for cle in cles limit: max
+      assign h = cle | split: '|' | last
+      assign l = shop.metaobjects.cueillette[h].lieu.value | strip
+      if l == rdv_lieu
+        assign rdv_total = rdv_total | plus: 1
+      endif
+    endfor
+  endif
+  assign rdv_vus = 0
 -%}
 
 {%- capture sortie -%}
@@ -87,19 +102,24 @@
       {{- lieu | replace: '|', '/' | replace: ';', ',' -}}|{{- texte | replace: ';', ',' -}}|{{- agenda -}}
       {%- unless forloop.last -%};{%- endunless -%}
     {%- else -%}
+      {%- liquid
+        assign ajout_rdv = false
+        assign lieu_net = lieu | strip
+        if rdv_lieu != blank and lieu_net == rdv_lieu
+          assign rdv_vus = rdv_vus | plus: 1
+          if rdv_vus == rdv_total and rdv_texte != blank
+            assign ajout_rdv = true
+          endif
+        endif
+      -%}
       <li class="cueillette__plage" data-fin="{{ fin_s }}">
         <p class="cueillette__quand">
-          <span class="cueillette__jour">{{ jour }}</span>,
-          <span class="cueillette__heures">{{ heures }}</span>
+          {%- if lieu != blank -%}<span class="cueillette__lieu">{{ lieu }}</span> : {% endif -%}
+          <span class="cueillette__jour">{{ jour }}</span>, <span class="cueillette__heures">{{ heures }}</span>
+          {%- if ajout_rdv %} <span class="cueillette__rdv">{{ rdv_texte }}</span>{%- endif -%}
         </p>
-        {%- if lieu != blank or afficher_adresse and plage.adresse != blank -%}
-          <p class="cueillette__ou">
-            {%- if lieu != blank -%}<span class="cueillette__lieu">{{ lieu }}</span>{%- endif -%}
-            {%- if afficher_adresse and plage.adresse != blank -%}
-              {%- if lieu != blank -%}<br>{%- endif -%}
-              <span class="cueillette__adresse">{{ plage.adresse.value | escape | newline_to_br }}</span>
-            {%- endif -%}
-          </p>
+        {%- if afficher_adresse and plage.adresse != blank -%}
+          <p class="cueillette__adresse">{{ plage.adresse.value | escape | newline_to_br }}</p>
         {%- endif -%}
         {%- if afficher_note and plage.note != blank -%}
           <p class="cueillette__note">{{ plage.note.value }}</p>
@@ -107,6 +127,13 @@
       </li>
     {%- endif -%}
   {%- endfor -%}
+  {%- if mode != 'attributs' and rdv_lieu != blank and rdv_total == 0 and rdv_seul != blank -%}
+    <li class="cueillette__plage cueillette__plage--rdv">
+      <p class="cueillette__quand">
+        <span class="cueillette__lieu">{{ rdv_lieu }}</span> : <span class="cueillette__rdv">{{ rdv_seul }}</span>
+      </p>
+    </li>
+  {%- endif -%}
 {%- endcapture -%}
 
 {%- if mode == 'attributs' -%}
