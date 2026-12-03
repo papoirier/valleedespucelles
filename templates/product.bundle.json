@@ -338,7 +338,7 @@
                 "cadre": false,
                 "bordure": 1,
                 "couleur_bordure": "",
-                "couleur_fond": "#fff9cc",
+                "couleur_fond": "{{ settings.color_palette.color4 }}",
                 "rayon": 0,
                 "padding": 20,
                 "espace": 12,
