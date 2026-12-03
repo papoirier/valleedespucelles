@@ -16,7 +16,7 @@
       {%- if localization.available_languages.size > 1 -%}
         {%- for language in localization.available_languages -%}
           {%- unless language.iso_code == localization.language.iso_code -%}
-            ›&#8202;<a href="{{ language.root_url }}" hreflang="{{ language.iso_code }}" lang="{{ language.iso_code }}">
+            ›&#8202;<a href="{% render 'url-autre-langue', language: language %}" hreflang="{{ language.iso_code }}" lang="{{ language.iso_code }}">
               {%- if language.iso_code == 'en' -%}English{%- else -%}Français{%- endif -%}
             </a>
           {%- endunless -%}

@@ -1,0 +1,29 @@
+{%- comment -%}
+  Vallée des pucelles : adresse de la page courante dans une autre langue.
+  Ex. /pages/emplacement → /en/pages/emplacement, et l'inverse.
+
+  @param {object} language - une langue de localization.available_languages
+{%- endcomment -%}
+{%- liquid
+  assign chemin = request.path
+  if routes.root_url != '/'
+    assign longueur_prefixe = routes.root_url | size
+    assign debut_chemin = chemin | slice: 0, longueur_prefixe
+    if debut_chemin == routes.root_url
+      assign chemin = chemin | slice: longueur_prefixe, 1000
+    endif
+  endif
+  if chemin == blank
+    assign chemin = '/'
+  endif
+
+  if language.root_url == '/'
+    assign url_cible = chemin
+  elsif chemin == '/'
+    assign url_cible = language.root_url
+  else
+    assign url_cible = language.root_url | append: chemin
+  endif
+
+  echo url_cible
+-%}
