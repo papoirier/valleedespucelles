@@ -1,8 +1,13 @@
 {%- doc -%}
-  Plages de cueillette (métaobjet « cueillette » : debut, fin, lieu, adresse, note).
+  Plages de cueillette (métaobjet « cueillette » : debut, fin, lieu, adresse, note,
+  date_limite).
 
   Ne garde que les plages dont l'heure de fin n'est pas passée, triées par date
   de début. Les plages passées disparaissent d'elles-mêmes.
+  « date_limite » (facultatif, date et heure) : dernière heure pour commander.
+  En mode 'bloc', une plage disparaît une fois sa date limite passée (les
+  courriels, eux, la gardent). La ligne « Date limite de commande » est
+  affichée par le bloc Cueillette (jeton [DATE_LIMITE] dans la mention).
 
   Le courriel « Ready for pickup » retrouve la plage du lieu choisi par le
   client en comparant le nom de l'emplacement Shopify (Settings → Locations)
@@ -29,6 +34,12 @@
       continue
     endif
     assign fin_s = entree.fin.value | date: '%s' | plus: 0
+    if mode != 'attributs' and entree.date_limite != blank
+      assign limite_s = entree.date_limite.value | date: '%s' | plus: 0
+      if limite_s <= now_s
+        continue
+      endif
+    endif
     if fin_s > now_s
       assign debut_s = entree.debut.value | date: '%s'
       assign cles = cles | append: debut_s | append: '|' | append: entree.system.handle | append: ','
@@ -65,6 +76,10 @@
       assign debut = plage.debut.value
       assign fin = plage.fin.value
       assign fin_s = fin | date: '%s'
+      assign limite_s = ''
+      if plage.date_limite != blank
+        assign limite_s = plage.date_limite.value | date: '%s'
+      endif
       assign lieu = plage.lieu.value | default: ''
 
       if est_fr
@@ -107,7 +122,7 @@
           endif
         endif
       -%}
-      <li class="cueillette__plage" data-fin="{{ fin_s }}">
+      <li class="cueillette__plage" data-fin="{{ fin_s }}"{% if limite_s != blank %} data-limite="{{ limite_s }}"{% endif %}>
         {%- if lieu != blank -%}
           <p class="cueillette__lieu">{{ lieu }}</p>
         {%- endif -%}

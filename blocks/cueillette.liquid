@@ -1,7 +1,9 @@
 {%- doc -%}
   Encadré des plages de cueillette à venir, sur les fiches des caisses.
-  Les plages viennent du métaobjet « cueillette » (debut, fin, lieu, adresse, note).
+  Les plages viennent du métaobjet « cueillette » (debut, fin, lieu, adresse, note, date_limite).
   Rien ne s'affiche s'il n'y a aucune plage à venir.
+  [DATE_LIMITE] dans la mention devient « Date limite de commande : 12 décembre, 14:00 »
+  (la plus proche des dates limites à venir) ; la ligne disparaît une fois la date passée.
   Un petit script masque une plage dont l'heure de fin est passée, au cas où la
   page aurait été servie depuis le cache.
 {%- enddoc -%}
@@ -10,6 +12,55 @@
   assign rdv_lieu = ''
   if block.settings.afficher_rdv
     assign rdv_lieu = block.settings.rdv_lieu
+  endif
+-%}
+
+{%- liquid
+  # Date limite : la plus proche parmi les plages encore ouvertes.
+  assign now_s = 'now' | date: '%s' | plus: 0
+  assign limite_min = 0
+  assign limite_date = nil
+  for entree in shop.metaobjects.cueillette.values
+    if entree.date_limite == blank or entree.fin == blank
+      continue
+    endif
+    assign fin_s = entree.fin.value | date: '%s' | plus: 0
+    assign l_s = entree.date_limite.value | date: '%s' | plus: 0
+    if fin_s > now_s and l_s > now_s
+      if limite_min == 0 or l_s < limite_min
+        assign limite_min = l_s
+        assign limite_date = entree.date_limite.value
+      endif
+    endif
+  endfor
+
+  assign ligne_limite = ''
+  if limite_min > 0
+    if request.locale.iso_code contains 'fr'
+      assign mois = 'janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre' | split: ','
+      assign m = limite_date | date: '%-m' | minus: 1
+      assign j = limite_date | date: '%-d'
+      if j == '1'
+        assign j = '1er'
+      endif
+      assign h = limite_date | date: '%H:%M'
+      assign ligne_limite = 'Date limite de commande : ' | append: j | append: ' ' | append: mois[m] | append: ', ' | append: h
+    else
+      assign ligne_limite = limite_date | date: '%B %-d, %-I:%M %p' | prepend: 'Order deadline: '
+    endif
+  endif
+
+  assign mention = block.settings.mention
+  if mention contains '[DATE_LIMITE]'
+    if ligne_limite != blank
+      assign ouverture = '<span class="cueillette__limite" data-limite="' | append: limite_min | append: '">'
+      assign avec_br_avant = ouverture | append: '<br>' | append: ligne_limite | append: '</span>'
+      assign avec_br_apres = ouverture | append: ligne_limite | append: '<br></span>'
+      assign seul = ouverture | append: ligne_limite | append: '</span>'
+      assign mention = mention | replace: '<br>[DATE_LIMITE]', avec_br_avant | replace: '[DATE_LIMITE]<br>', avec_br_apres | replace: '[DATE_LIMITE]', seul
+    else
+      assign mention = mention | replace: '<br>[DATE_LIMITE]', '' | replace: '[DATE_LIMITE]<br>', '' | replace: '<p>[DATE_LIMITE]</p>', '' | replace: '[DATE_LIMITE]', ''
+    endif
   endif
 -%}
 
@@ -50,8 +101,8 @@
     <ul class="cueillette__plages {{ block.settings.texte_preset }}" role="list">
       {{ plages }}
     </ul>
-    {%- if block.settings.mention != blank -%}
-      <div class="cueillette__mention {{ block.settings.mention_preset }}">{{ block.settings.mention }}</div>
+    {%- if mention != blank -%}
+      <div class="cueillette__mention {{ block.settings.mention_preset }}">{{ mention }}</div>
     {%- endif -%}
   </div>
 
@@ -62,13 +113,17 @@
       var maintenant = Date.now() / 1000;
       var restantes = 0;
       bloc.querySelectorAll('.cueillette__plage').forEach(function (li) {
-        if (!li.dataset.fin || Number(li.dataset.fin) > maintenant) {
+        var ouverte = !li.dataset.limite || Number(li.dataset.limite) > maintenant;
+        if (ouverte && (!li.dataset.fin || Number(li.dataset.fin) > maintenant)) {
           restantes++;
         } else {
           li.hidden = true;
         }
       });
       if (!restantes) bloc.hidden = true;
+      bloc.querySelectorAll('.cueillette__limite[data-limite]').forEach(function (el) {
+        if (Number(el.dataset.limite) <= maintenant) el.hidden = true;
+      });
     })();
   </script>
 {%- elsif request.design_mode -%}
@@ -144,7 +199,7 @@
   "settings": [
     {
       "type": "paragraph",
-      "content": "Liste les plages à venir du métaobjet « Cueillette » (debut, fin, lieu, adresse, note). Les plages passées disparaissent automatiquement."
+      "content": "Liste les plages à venir du métaobjet « Cueillette » (debut, fin, lieu, adresse, note, date_limite). Les plages passées, ou dont la date limite de commande est passée, disparaissent automatiquement."
     },
     {
       "type": "header",
@@ -212,7 +267,8 @@
       "type": "richtext",
       "id": "mention",
       "label": "Mention",
-      "default": "<p>Choisissez le lieu de ramassage au paiement.<br>Une pièce d'identité pourrait vous être demandée.</p>"
+      "info": "[DATE_LIMITE] devient « Date limite de commande : 12 décembre, 14:00 » (champ date_limite des plages). La ligne disparaît une fois la date passée.",
+      "default": "<p>Choisissez le lieu de ramassage au paiement.<br>[DATE_LIMITE]<br>Une pièce d'identité pourrait vous être demandée.</p>"
     },
     {
       "type": "header",
