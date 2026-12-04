@@ -223,6 +223,12 @@ localization-form * {
     display: none !important;
   }
 }
+/* Même chose dès que l'en-tête passe au menu hamburger sur un écran plus large
+   (menu qui ne tient plus, panier ouvert qui comprime la page, tablette) :
+   l'en-tête ressemble alors en tout point à celui du mobile. */
+#header-component[data-menu-style='drawer'] .header-logo {
+  display: none !important;
+}
 /* Pied de page : espace au-dessus */
 .page-wrapper > footer {
   margin-block-start: 2rem;
