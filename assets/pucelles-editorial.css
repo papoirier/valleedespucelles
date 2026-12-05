@@ -57,6 +57,53 @@
   color: var(--pucelles-rouge-survol);
 }
 
+/* Reflet lumineux qui glisse sur les liens rouges de l'accueil, pour inviter
+   au clic. Durée du cycle : --reflet-duree (le balayage occupe ~60 %, le reste
+   est une pause). Couleur du reflet : --reflet-couleur. */
+.home-editorial h1 a {
+  --reflet-couleur: #ff9d84;
+  --reflet-duree: 4.5s;
+  background-image: linear-gradient(
+    110deg,
+    var(--pucelles-rouge) 42%,
+    var(--reflet-couleur) 50%,
+    var(--pucelles-rouge) 58%
+  );
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: pucelles-reflet var(--reflet-duree) ease-in-out infinite;
+}
+
+/* Au survol : l'animation s'arrête et le lien prend la couleur de survol. */
+.home-editorial h1 a:hover,
+.home-editorial h1 a:focus-visible {
+  animation: none;
+  background-image: none;
+  color: var(--pucelles-rouge-survol);
+}
+
+@keyframes pucelles-reflet {
+  0% {
+    background-position: 100% 0;
+  }
+  60%,
+  100% {
+    background-position: 0 0;
+  }
+}
+
+/* Visiteurs qui ont désactivé les animations : liens rouges fixes. */
+@media (prefers-reduced-motion: reduce) {
+  .home-editorial h1 a {
+    animation: none;
+    background-image: none;
+    color: var(--pucelles-rouge);
+  }
+}
+
 
 /* --- Infolettre : modale (<dialog>) --- */
 
