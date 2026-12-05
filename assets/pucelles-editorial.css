@@ -67,7 +67,7 @@
   --trait-duree: 13s;
   --trait-epaisseur: 0.1em;
   --trait-delai: 3s;
-  --trait-repetitions: 4;
+  --trait-repetitions: 1;
   background-image: linear-gradient(currentcolor, currentcolor);
   background-repeat: no-repeat;
   background-position: 0 100%;
