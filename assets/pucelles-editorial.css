@@ -63,15 +63,15 @@
    --trait-duree : durée d'un cycle (tracé, pause, retrait, pause).
    --trait-epaisseur : épaisseur du trait. */
 .home-editorial h1 a {
-  --trait-duree: 3.5s;
+  --trait-duree: 3s;
   --trait-epaisseur: 0.1em;
-  --trait-delai: 2s;
+  --trait-delai: 3s;
   background-image: linear-gradient(currentcolor, currentcolor);
   background-repeat: no-repeat;
   background-position: 0 100%;
   background-size: 0 var(--trait-epaisseur);
   padding-bottom: 0.05em;
-  animation: pucelles-trait var(--trait-duree) ease-in-out 2;
+  animation: pucelles-trait var(--trait-duree) ease-in-out 4;
   animation-delay: var(--trait-delai);
 }
 
