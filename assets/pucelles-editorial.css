@@ -64,10 +64,10 @@
    Pour changer la pause : --trait-duree = 3 s + pause, et les pourcentages
    des @keyframes = 100, 200, 200,01 et 300 divisés par la durée totale. */
 .home-editorial h1 a {
-  --trait-duree: 13s;
+  --trait-duree: 10s;
   --trait-epaisseur: 0.1em;
   --trait-delai: 3s;
-  --trait-repetitions: 1;
+  --trait-repetitions: 2;
   background-image: linear-gradient(currentcolor, currentcolor);
   background-repeat: no-repeat;
   background-position: 0 100%;
