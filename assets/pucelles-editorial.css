@@ -60,41 +60,22 @@
 /* Soulignement qui se trace puis se retire sous les liens rouges de l'accueil,
    pour inviter au clic. Fait avec un fond (et non un ::after) pour suivre les
    liens qui passent sur deux lignes.
-   --trait-duree : durée d'un cycle (tracé, pause, retrait, pause).
-   --trait-epaisseur : épaisseur du trait. */
-   .home-editorial h1 a {
-     --trait-duree: 9s;
-     --trait-epaisseur: 0.1em;
-     --trait-delai: 3s;
-     --trait-repetitions: 4;
-     background-image: linear-gradient(currentcolor, currentcolor);
-     background-repeat: no-repeat;
-     background-position: 0 100%;
-     background-size: 0 var(--trait-epaisseur);
-     padding-bottom: 0.05em;
-     animation: pucelles-trait var(--trait-duree) ease-in-out var(--trait-repetitions);
-     animation-delay: var(--trait-delai);
-   }
-
-   @keyframes pucelles-trait {
-     0% {
-       background-size: 0 var(--trait-epaisseur);
-       background-position: 0 100%;
-     }
-     11%,
-     22% {
-       background-size: 100% var(--trait-epaisseur);
-       background-position: 0 100%;
-     }
-     22.01% {
-       background-position: 100% 100%;
-     }
-     33%,
-     100% {
-       background-size: 0 var(--trait-epaisseur);
-       background-position: 100% 100%;
-     }
-   }
+   Cycle de 13 s : tracé 1 s, maintien 1 s, retrait 1 s, pause 10 s.
+   Pour changer la pause : --trait-duree = 3 s + pause, et les pourcentages
+   des @keyframes = 100, 200, 200,01 et 300 divisés par la durée totale. */
+.home-editorial h1 a {
+  --trait-duree: 13s;
+  --trait-epaisseur: 0.1em;
+  --trait-delai: 3s;
+  --trait-repetitions: 4;
+  background-image: linear-gradient(currentcolor, currentcolor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 var(--trait-epaisseur);
+  padding-bottom: 0.05em;
+  animation: pucelles-trait var(--trait-duree) ease-in-out var(--trait-repetitions);
+  animation-delay: var(--trait-delai);
+}
 
 /* Au survol : le trait reste entier et prend la couleur de survol. */
 .home-editorial h1 a:hover,
@@ -108,15 +89,15 @@
     background-size: 0 var(--trait-epaisseur);
     background-position: 0 100%;
   }
-  30%,
-  60% {
+  7.7%,
+  15.4% {
     background-size: 100% var(--trait-epaisseur);
     background-position: 0 100%;
   }
-  60.01% {
+  15.41% {
     background-position: 100% 100%;
   }
-  85%,
+  23.1%,
   100% {
     background-size: 0 var(--trait-epaisseur);
     background-position: 100% 100%;
