@@ -66,12 +66,13 @@
   --trait-duree: 3s;
   --trait-epaisseur: 0.1em;
   --trait-delai: 3s;
+  --trait-repetitions: 4;
   background-image: linear-gradient(currentcolor, currentcolor);
   background-repeat: no-repeat;
   background-position: 0 100%;
   background-size: 0 var(--trait-epaisseur);
   padding-bottom: 0.05em;
-  animation: pucelles-trait var(--trait-duree) ease-in-out 4;
+  animation: pucelles-trait var(--trait-duree) ease-in-out var(--trait-repetitions);
   animation-delay: var(--trait-delai);
 }
 
