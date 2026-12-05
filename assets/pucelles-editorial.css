@@ -77,12 +77,7 @@
   animation-delay: var(--trait-delai);
 }
 
-/* Au survol : le trait reste entier et prend la couleur de survol. */
-.home-editorial h1 a:hover,
-.home-editorial h1 a:focus-visible {
-  animation: none;
-  background-size: 100% var(--trait-epaisseur);
-}
+
 
 @keyframes pucelles-trait {
   0% {
