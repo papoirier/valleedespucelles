@@ -64,13 +64,13 @@
    --trait-epaisseur : épaisseur du trait. */
 .home-editorial h1 a {
   --trait-duree: 4.5s;
-  --trait-epaisseur: 0.07em;
+  --trait-epaisseur: 0.03em;
   background-image: linear-gradient(currentcolor, currentcolor);
   background-repeat: no-repeat;
   background-position: 0 100%;
   background-size: 0 var(--trait-epaisseur);
-  padding-bottom: 0.04em;
-  animation: pucelles-trait var(--trait-duree) ease-in-out infinite;
+  padding-bottom: 0.02em;
+  animation: pucelles-trait var(--trait-duree) ease-in-out 2;
 }
 
 /* Au survol : le trait reste entier et prend la couleur de survol. */
