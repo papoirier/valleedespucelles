@@ -57,50 +57,53 @@
   color: var(--pucelles-rouge-survol);
 }
 
-/* Reflet lumineux qui glisse sur les liens rouges de l'accueil, pour inviter
-   au clic. Durée du cycle : --reflet-duree (le balayage occupe ~60 %, le reste
-   est une pause). Couleur du reflet : --reflet-couleur. */
+/* Soulignement qui se trace puis se retire sous les liens rouges de l'accueil,
+   pour inviter au clic. Fait avec un fond (et non un ::after) pour suivre les
+   liens qui passent sur deux lignes.
+   --trait-duree : durée d'un cycle (tracé, pause, retrait, pause).
+   --trait-epaisseur : épaisseur du trait. */
 .home-editorial h1 a {
-  --reflet-couleur: #ff9d84;
-  --reflet-duree: 4.5s;
-  background-image: linear-gradient(
-    110deg,
-    var(--pucelles-rouge) 42%,
-    var(--reflet-couleur) 50%,
-    var(--pucelles-rouge) 58%
-  );
-  background-size: 250% 100%;
-  background-position: 100% 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: pucelles-reflet var(--reflet-duree) ease-in-out infinite;
+  --trait-duree: 4.5s;
+  --trait-epaisseur: 0.07em;
+  background-image: linear-gradient(currentcolor, currentcolor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 var(--trait-epaisseur);
+  padding-bottom: 0.04em;
+  animation: pucelles-trait var(--trait-duree) ease-in-out infinite;
 }
 
-/* Au survol : l'animation s'arrête et le lien prend la couleur de survol. */
+/* Au survol : le trait reste entier et prend la couleur de survol. */
 .home-editorial h1 a:hover,
 .home-editorial h1 a:focus-visible {
   animation: none;
-  background-image: none;
-  color: var(--pucelles-rouge-survol);
+  background-size: 100% var(--trait-epaisseur);
 }
 
-@keyframes pucelles-reflet {
+@keyframes pucelles-trait {
   0% {
-    background-position: 100% 0;
+    background-size: 0 var(--trait-epaisseur);
+    background-position: 0 100%;
   }
-  60%,
+  30%,
+  60% {
+    background-size: 100% var(--trait-epaisseur);
+    background-position: 0 100%;
+  }
+  60.01% {
+    background-position: 100% 100%;
+  }
+  85%,
   100% {
-    background-position: 0 0;
+    background-size: 0 var(--trait-epaisseur);
+    background-position: 100% 100%;
   }
 }
 
-/* Visiteurs qui ont désactivé les animations : liens rouges fixes. */
+/* Visiteurs qui ont désactivé les animations : pas de trait animé. */
 @media (prefers-reduced-motion: reduce) {
   .home-editorial h1 a {
     animation: none;
-    background-image: none;
-    color: var(--pucelles-rouge);
   }
 }
 
