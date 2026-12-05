@@ -65,12 +65,14 @@
 .home-editorial h1 a {
   --trait-duree: 3.5s;
   --trait-epaisseur: 0.1em;
+  --trait-delai: 2s;
   background-image: linear-gradient(currentcolor, currentcolor);
   background-repeat: no-repeat;
   background-position: 0 100%;
   background-size: 0 var(--trait-epaisseur);
   padding-bottom: 0.05em;
   animation: pucelles-trait var(--trait-duree) ease-in-out 2;
+  animation-delay: var(--trait-delai);
 }
 
 /* Au survol : le trait reste entier et prend la couleur de survol. */
