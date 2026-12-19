@@ -9,6 +9,46 @@
  */
 {
   "sections": {
+    "editorial_paragraph_t8t8LV": {
+      "type": "editorial-paragraph",
+      "blocks": {
+        "text_8MrGCr": {
+          "type": "text",
+          "name": "t:names.text",
+          "settings": {
+            "text": "<p>Nos deux cuvées issues de 2025, notre premier millésime, sont en rupture de stock. Vous pouvez toutefois les retrouver sur les cartes de <a href=\"/pages/points-de-vente\" title=\"/pages/points-de-vente\">ces établissements</a>.</p>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "rte",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "text_8MrGCr"
+      ],
+      "name": "Editorial paragraph",
+      "settings": {
+        "background_color": "",
+        "padding-block-start": 24,
+        "padding-block-end": 24
+      }
+    },
     "section": {
       "type": "section",
       "blocks": {
@@ -234,6 +274,7 @@
     }
   },
   "order": [
+    "editorial_paragraph_t8t8LV",
     "section",
     "main"
   ]
