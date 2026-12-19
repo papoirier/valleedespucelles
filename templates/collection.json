@@ -16,8 +16,8 @@
           "type": "text",
           "name": "t:names.text",
           "settings": {
-            "text": "<p>Nos deux cuvées issues de 2025, notre premier millésime, sont en rupture de stock. Vous pouvez toutefois les retrouver sur les cartes de <a href=\"/pages/points-de-vente\" title=\"/pages/points-de-vente\">ces établissements</a>.</p>",
-            "width": "fit-content",
+            "text": "{{ closest.collection.description }}",
+            "width": "100%",
             "max_width": "normal",
             "alignment": "left",
             "type_preset": "rte",
@@ -274,8 +274,8 @@
     }
   },
   "order": [
-    "editorial_paragraph_t8t8LV",
     "section",
-    "main"
+    "main",
+    "editorial_paragraph_t8t8LV"
   ]
 }
